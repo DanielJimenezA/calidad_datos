@@ -1,17 +1,30 @@
+# Nada de datos clínicos ni salidas privadas en el repositorio público.
+auditoria_privada/
+**/auditoria_privada/
+salidas_privadas/
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.tsv
+*.parquet
+*.pq
+*.sqlite
+*.zip
+*.rar
+
+# Entornos y temporales
 __pycache__/
 *.py[cod]
 .venv/
+venv/
 .env
-*.xlsx
-*.xls
-*.csv
-*.parquet
-*.zip
+.DS_Store
+.vscode/
+!.vscode/extensions.json
 
-/salidas_privadas/
-/auditoria_local/data/
-*.sqlite
-
-auditoria_privada/
-**/auditoria_privada/
-*.parquet
+# Excepciones: los datos públicos agregados sí se publican.
+!data/meta.json
+!data/cubo_semanal.json
+!data/cubo_mensual.json
+!data/catalogos/unidades.json
