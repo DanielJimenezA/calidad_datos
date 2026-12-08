@@ -288,11 +288,86 @@ main {
   background: var(--superficie);
   border: 1px solid var(--borde);
   border-radius: var(--radio);
-  padding: 18px 20px 14px;
+  padding: 14px 20px;
   box-shadow: var(--sombra);
+  position: static;
+}
+
+/*
+ * Fijar y ocultar son preferencias del usuario, no estados del dato, así que
+ * viven en clases y se recuerdan por navegador. `top` vale 0 porque el
+ * encabezado no es fijo; si alguna vez lo fuera, este valor pasa a ser su alto.
+ */
+.barra-filtros.fijada {
   position: sticky;
   top: 0;
   z-index: 30;
+}
+
+/*
+ * Al ocultar se quitan los controles del flujo con display:none, no con alto
+ * cero ni visibility: así dejan de recibir foco con el tabulador y el lector
+ * de pantalla no los anuncia. El resumen del alcance se queda visible, para
+ * no perder de vista con qué filtros se está mirando el tablero.
+ */
+.barra-filtros.oculta #filtros {
+  display: none;
+}
+
+.barra-filtros.oculta .resumen-filtros {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.filtros-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.barra-filtros:not(.oculta) .filtros-cabecera {
+  margin-bottom: 12px;
+}
+
+.filtros-titulo {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+.filtros-controles {
+  display: flex;
+  gap: 8px;
+}
+
+.boton-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--tinta-2);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.boton-control:hover {
+  background: var(--superficie-2);
+  color: var(--tinta);
+}
+
+.boton-control[aria-pressed='true'] {
+  background: var(--chip-ok);
+  border-color: transparent;
+  color: var(--verde);
 }
 
 .filtros-fila {
@@ -604,8 +679,12 @@ main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .barra-filtros {
-    position: static;
+  /*
+   * En pantallas chicas la barra arranca suelta, pero si la persona la fija
+   * se respeta: la clase .fijada tiene más especificidad que esta regla.
+   */
+  .barra-filtros.fijada {
+    top: 0;
   }
 }
 

@@ -43,6 +43,96 @@ export class Filtros {
     this.estado = estado;
     this.enlaces = enlaces;
     this.construir();
+    this.montarControles();
+  }
+
+  /**
+   * Botones de fijar y ocultar.
+   *
+   * La preferencia se guarda por navegador, no en la URL: fijar u ocultar es
+   * una decisión de visualización, no del alcance del dato, y un enlace
+   * compartido no debería imponerle al otro cómo ve su pantalla.
+   */
+  montarControles() {
+    this.seccion = this.contenedor.closest('.barra-filtros');
+    this.botonFijar = document.getElementById('boton-fijar-filtros');
+    this.botonOcultar = document.getElementById('boton-ocultar-filtros');
+    if (!this.seccion || !this.botonFijar || !this.botonOcultar) return;
+
+    const guardada = this.leerPreferencia();
+    // Sin preferencia guardada, en pantallas chicas arranca suelta: una barra
+    // fija ahí se come la mitad del alto útil.
+    const fijadaInicial =
+      guardada.fijada ?? !window.matchMedia('(max-width: 860px)').matches;
+    this.fijar(fijadaInicial, { guardar: false });
+    this.ocultar(guardada.oculta ?? false, { guardar: false });
+
+    this.botonFijar.addEventListener('click', () =>
+      this.fijar(!this.seccion.classList.contains('fijada'))
+    );
+    this.botonOcultar.addEventListener('click', () =>
+      this.ocultar(!this.seccion.classList.contains('oculta'))
+    );
+
+    // Atajo: F alterna la visibilidad, salvo mientras se escribe.
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key !== 'f' && evento.key !== 'F') return;
+      if (evento.ctrlKey || evento.metaKey || evento.altKey) return;
+      const activo = document.activeElement;
+      if (activo && activo.closest('input, select, textarea, [contenteditable]')) {
+        return;
+      }
+      evento.preventDefault();
+      this.ocultar(!this.seccion.classList.contains('oculta'));
+    });
+  }
+
+  /** Fija o suelta la barra al desplazarse. */
+  fijar(valor, { guardar = true } = {}) {
+    this.seccion.classList.toggle('fijada', valor);
+    this.botonFijar.setAttribute('aria-pressed', String(valor));
+    this.botonFijar.title = valor
+      ? 'La barra acompaña el desplazamiento'
+      : 'La barra se queda arriba de la página';
+    this.botonFijar.innerHTML =
+      `${icono('fijar', { tamano: 16 })}<span>${valor ? 'Fijada' : 'Fijar'}</span>`;
+    if (guardar) this.guardarPreferencia({ fijada: valor });
+  }
+
+  /** Oculta o muestra los controles, conservando el resumen del alcance. */
+  ocultar(valor, { guardar = true } = {}) {
+    // Un desplegable abierto quedaría flotando sobre el tablero.
+    if (valor) this.cerrarUnidades();
+    this.seccion.classList.toggle('oculta', valor);
+    this.botonOcultar.setAttribute('aria-expanded', String(!valor));
+    this.botonOcultar.title = valor
+      ? 'Mostrar los filtros (tecla F)'
+      : 'Ocultar los filtros (tecla F)';
+    this.botonOcultar.innerHTML =
+      `${icono(valor ? 'mostrar' : 'ocultar', { tamano: 16 })}` +
+      `<span>${valor ? 'Mostrar' : 'Ocultar'}</span>`;
+    if (guardar) this.guardarPreferencia({ oculta: valor });
+  }
+
+  leerPreferencia() {
+    try {
+      return JSON.parse(window.localStorage.getItem('eds-filtros') || '{}');
+    } catch (error) {
+      // Almacenamiento bloqueado o lleno: la preferencia dura la sesión.
+      return {};
+    }
+  }
+
+  guardarPreferencia(cambios) {
+    try {
+      const actual = this.leerPreferencia();
+      window.localStorage.setItem(
+        'eds-filtros',
+        JSON.stringify({ ...actual, ...cambios })
+      );
+    } catch (error) {
+      // Sin almacenamiento disponible no hay nada que hacer y nada que romper.
+    }
   }
 
   construir() {

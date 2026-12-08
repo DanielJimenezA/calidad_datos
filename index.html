@@ -94,7 +94,29 @@
     </div>
 
     <main id="aplicacion" hidden>
-      <section class="barra-filtros" aria-label="Filtros del tablero">
+      <section
+        id="barra-filtros"
+        class="barra-filtros fijada"
+        aria-label="Filtros del tablero"
+      >
+        <div class="filtros-cabecera">
+          <h2 class="filtros-titulo">Filtros</h2>
+          <div class="filtros-controles">
+            <button
+              type="button"
+              id="boton-fijar-filtros"
+              class="boton-control"
+              aria-pressed="true"
+            ></button>
+            <button
+              type="button"
+              id="boton-ocultar-filtros"
+              class="boton-control"
+              aria-expanded="true"
+              aria-controls="filtros"
+            ></button>
+          </div>
+        </div>
         <div id="filtros"></div>
         <p id="resumen-filtros" class="resumen-filtros" aria-live="polite"></p>
       </section>
