@@ -27,30 +27,55 @@
     <a class="salto" href="#vista-actual">Saltar al contenido</a>
 
     <header class="encabezado">
+      <!--
+        Trama decorativa del encabezado: una red de nodos que alude al
+        intercambio de información entre unidades. Es ornamento, así que va
+        marcada como oculta para lectores de pantalla y queda detrás del
+        contenido sin interceptar el puntero.
+      -->
+      <svg class="encabezado-trama" viewBox="0 0 520 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="trama-fondo" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#cfe3d8" stop-opacity=".85" />
+            <stop offset="55%" stop-color="#9dc4b2" stop-opacity=".9" />
+            <stop offset="100%" stop-color="#235b4e" stop-opacity=".95" />
+          </linearGradient>
+        </defs>
+        <path d="M0 150 C 70 110, 60 30, 150 0 L520 0 L520 150 Z" fill="url(#trama-fondo)" />
+        <path d="M0 150 C 90 128, 86 58, 176 14" fill="none" stroke="#e6d194" stroke-width="9" opacity=".75" />
+        <g stroke="#ffffff" stroke-opacity=".55" stroke-width="1.1" fill="none">
+          <path d="M250 96 338 40 404 78 470 34 404 78 352 122 250 96 206 46 338 40" />
+        </g>
+        <g fill="#ffffff" fill-opacity=".9">
+          <circle cx="250" cy="96" r="4.5" /><circle cx="338" cy="40" r="6" />
+          <circle cx="404" cy="78" r="4.5" /><circle cx="470" cy="34" r="5.5" />
+          <circle cx="352" cy="122" r="4" /><circle cx="206" cy="46" r="3.5" />
+        </g>
+      </svg>
+
       <div class="encabezado-interior">
         <div class="marca">
-          <img src="assets/logoimssbienestar.png" alt="IMSS-BIENESTAR" width="140" />
-          <div>
-            <span class="sobretitulo">IMSS-BIENESTAR · Expediente Digital</span>
-            <h1>Calidad de datos institucionales</h1>
-            <p id="cobertura" class="marca-nota"></p>
+          <img src="assets/logoimssbienestar.png" alt="IMSS-BIENESTAR" width="150" />
+          <div class="marca-texto">
+            <span class="sobretitulo">IMSS-BIENESTAR</span>
+            <h1>EDS: Calidad de datos institucionales</h1>
+            <p class="marca-lema">
+              Seguimiento de la mejora en la calidad de los registros
+            </p>
           </div>
         </div>
+
         <div class="encabezado-acciones">
-          <dl class="meta-corte">
-            <div>
-              <dt>Fecha de corte</dt>
-              <dd id="corte">—</dd>
-            </div>
-            <div>
-              <dt>Publicado</dt>
-              <dd id="actualizado">—</dd>
-            </div>
-            <div>
-              <dt>Origen</dt>
-              <dd id="origen-datos">—</dd>
-            </div>
-          </dl>
+          <div class="tarjeta-corte">
+            <span class="tarjeta-corte-icono" id="icono-corte"></span>
+            <span class="tarjeta-corte-texto">
+              <span class="tarjeta-corte-rotulo">Última actualización</span>
+              <span class="tarjeta-corte-valor" id="actualizado">—</span>
+              <span class="tarjeta-corte-pie">
+                Corte <span id="corte">—</span> · <span id="origen-datos">—</span>
+              </span>
+            </span>
+          </div>
           <button
             type="button"
             id="conmutador-tema"
@@ -61,6 +86,7 @@
           </button>
         </div>
       </div>
+      <p id="cobertura" class="encabezado-cobertura"></p>
     </header>
 
     <div id="cargando" class="cargando" role="status" aria-live="polite">

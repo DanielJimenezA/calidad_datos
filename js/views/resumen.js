@@ -9,7 +9,7 @@
 
 import { fmt, el, etiquetaPeriodo, pct } from '../core/formato.js';
 import { calcularScore, priorizar, variacion } from '../core/calidad.js';
-import { colorModulo, colorSecuencial, tinta } from '../core/tema.js';
+import { colorModulo, colorSecuencial, colorTermico, tinta } from '../core/tema.js';
 import { barrasRanking, lineaTemporal, sparkline, alPintar } from '../charts/graficos.js';
 import {
   botonAyuda,
@@ -71,6 +71,8 @@ function bloqueIndicadores(datos, series) {
 
   const tarjetas = [
     tarjetaKpi({
+      icono: 'registros',
+      tinte: 'menta',
       titulo: 'Registros evaluados',
       valor: fmt(totales.registros),
       nota: `${fmt(totales.unidades.size)} unidades · ${fmt(totales.grupos)} cortes`,
@@ -80,6 +82,8 @@ function bloqueIndicadores(datos, series) {
         'las reglas de su módulo.',
     }),
     tarjetaKpi({
+      icono: 'conforme',
+      tinte: 'rosa',
       titulo: 'Registros conformes',
       valor: pct(totales.conformidad),
       nota:
@@ -91,7 +95,6 @@ function bloqueIndicadores(datos, series) {
           : ''),
       etiquetaEstado: datos.hayReglasExcluidas ? 'Dato por reprocesar' : null,
       iconoEstado: datos.hayReglasExcluidas ? '▲' : null,
-      acento: datos.hayReglasExcluidas ? 'var(--advertencia)' : null,
       ayuda:
         'Porcentaje de registros que no incumplen ninguna regla. El dato de ' +
         'origen marca el registro como afectado sin decir qué regla lo afectó, ' +
@@ -101,6 +104,8 @@ function bloqueIndicadores(datos, series) {
         'es el indicador confiable, porque sí excluye esas reglas.',
     }),
     tarjetaKpi({
+      icono: 'incumple',
+      tinte: 'ambar',
       titulo: 'Evaluaciones incumplidas',
       valor: fmt(totales.noCumple),
       nota: `de ${fmt(totales.evaluables)} evaluaciones · alcance: ${alcance}`,
@@ -110,6 +115,8 @@ function bloqueIndicadores(datos, series) {
         'NO APLICA no entra en el denominador.',
     }),
     tarjetaKpi({
+      icono: 'alerta',
+      tinte: 'salvia',
       titulo: 'Reglas en riesgo',
       valor: fmt(datos.prioridades.todas.filter((fila) => fila.tasa >= 5).length),
       nota: `de ${fmt(datos.prioridades.todas.length)} reglas con incidencias`,
@@ -331,7 +338,7 @@ function bloqueModulos(datos, series) {
       filas.map((fila) => ({
         etiqueta: fila.modulo,
         valor: fila.cumplimiento,
-        color: colorModulo(cubo.modulos, fila.modulo),
+        color: colorTermico(fila.cumplimiento ?? 0),
         detalle: `${pct(fila.cumplimiento)} · ${fmt(fila.noCumple)} incidencias en ${fmt(
           fila.unidades
         )} unidades`,

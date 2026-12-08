@@ -1,0 +1,184 @@
+/*
+ * Fichas de diseño · paleta institucional IMSS-Bienestar 2026.
+ *
+ * Toda la interfaz se construye con los tonos oficiales. Los de identidad
+ * —verde 626C, vino 7420C, dorado 1255C— visten el cromado; los tonos pastel
+ * —ALMENDRA, BALMORAL, SÁBILA, KIOSKO— forman los planos, los bordes y los
+ * fondos de etiqueta.
+ *
+ * Los colores con los que se codifican datos no son los de identidad tal cual:
+ * son pasos derivados de sus mismos matices, con la luminosidad y el croma que
+ * una marca de diez píxeles necesita para distinguirse sobre blanco. El cálculo
+ * y su verificación están documentados en js/core/tema.js. El tono original
+ * sigue presente en el cromado, que es donde la identidad se lee.
+ *
+ * El modo oscuro no es una inversión automática: cada ficha tiene su valor
+ * elegido y verificado contra la superficie oscura (Neutral Black C).
+ */
+
+:root {
+  color-scheme: light;
+
+  /* --- Identidad institucional, tal cual --- */
+  --verde-626: #235b4e;
+  --verde-627: #10312b;
+  --verde-561: #006657;
+  --vino-7420: #9f2241;
+  --vino-7421: #691c32;
+  --dorado-7402: #e6d194;
+  --dorado-1255: #a57f2c;
+  --negro-neutral: #161a1d;
+  --gris-cool: #98989a;
+  --almendra: #f3f3e7;
+  --balmoral: #a2baad;
+  --sabila: #778d76;
+  --kiosko: #aca8a5;
+
+  /* Papeles de marca en el cromado */
+  --vino: var(--vino-7420);
+  --vino-claro: #b8365a;
+  --verde: var(--verde-626);
+  --verde-claro: #2f7d6b;
+  --dorado: var(--dorado-1255);
+
+  /* --- Superficies y tintas --- */
+  --superficie: #ffffff;
+  --superficie-2: #f4f4eb;
+  --plano: var(--almendra);
+  --borde: #d7e1db;
+  --borde-fuerte: #aebbb4;
+  --tinta: #2b3b36;
+  --tinta-2: #44544e;
+  --tinta-3: #5a6b65;
+  --rejilla: #e4ebe6;
+
+  /* --- Estado: nunca va solo, siempre con icono y etiqueta --- */
+  --bueno: #006956;
+  --bueno-texto: #006956;
+  --advertencia: #a67f2b;
+  --grave: #af5331;
+  --critico: #a02342;
+  --positivo: #006956;
+  --negativo: #a02342;
+
+  /* --- Series de datos: pasos derivados de los matices institucionales --- */
+  --serie-1: #00806b; /* verde 176° */
+  --serie-2: #ad3a51; /* vino 12° */
+  --serie-3: #bc9133; /* dorado 83° */
+
+  /* --- Fondos pastel de etiqueta, por dimensión de calidad --- */
+  --chip-completeness: #dbf6ee;
+  --chip-validity: #ffe7e9;
+  --chip-consistency: #e3f4e2;
+  --chip-integrity: #f8edd8;
+  --chip-uniqueness: #def5e8;
+  --chip-timeliness: #f0f0d9;
+  --chip-neutro: #ebefec;
+  --chip-ok: #dbf6ee;
+  --chip-advertencia: #f8edd8;
+  --chip-critico: #ffe7e9;
+
+  /* --- Geometría y elevación --- */
+  --radio: 12px;
+  --radio-chico: 8px;
+  --sombra: 0 1px 2px rgba(16, 49, 43, 0.05), 0 8px 24px rgba(16, 49, 43, 0.06);
+  --sombra-flotante: 0 12px 40px rgba(16, 49, 43, 0.2);
+  --ancho-maximo: 1560px;
+  --espacio: 16px;
+
+  --fuente: system-ui, -apple-system, 'Segoe UI', 'Noto Sans', Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-tema='claro'])) {
+    color-scheme: dark;
+
+    --vino: #d05a6d;
+    --vino-claro: #e07f8e;
+    --verde: #4fb59c;
+    --verde-claro: #6fc7b1;
+    --dorado: #cfa448;
+
+    --superficie: #161a1d;
+    --superficie-2: #202826;
+    --plano: #0e1614;
+    --borde: #2e3835;
+    --borde-fuerte: #4b5955;
+    --tinta: #e8eceb;
+    --tinta-2: #c3cdc9;
+    --tinta-3: #a9b5b1;
+    --rejilla: #2e3835;
+
+    --bueno: #39ae96;
+    --bueno-texto: #39ae96;
+    --advertencia: #cfa448;
+    --grave: #db7a58;
+    --critico: #d76073;
+    --positivo: #39ae96;
+    --negativo: #d76073;
+
+    --serie-1: #319a84;
+    --serie-2: #d05a6d;
+    --serie-3: #c2973a;
+
+    --chip-completeness: #10352d;
+    --chip-validity: #412428;
+    --chip-consistency: #1f341f;
+    --chip-integrity: #392c11;
+    --chip-uniqueness: #163527;
+    --chip-timeliness: #302f13;
+    --chip-neutro: #232c29;
+    --chip-ok: #10352d;
+    --chip-advertencia: #392c11;
+    --chip-critico: #412428;
+
+    --sombra: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --sombra-flotante: 0 12px 40px rgba(0, 0, 0, 0.6);
+  }
+}
+
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+
+  --vino: #d05a6d;
+  --vino-claro: #e07f8e;
+  --verde: #4fb59c;
+  --verde-claro: #6fc7b1;
+  --dorado: #cfa448;
+
+  --superficie: #161a1d;
+  --superficie-2: #202826;
+  --plano: #0e1614;
+  --borde: #2e3835;
+  --borde-fuerte: #4b5955;
+  --tinta: #e8eceb;
+  --tinta-2: #c3cdc9;
+  --tinta-3: #a9b5b1;
+  --rejilla: #2e3835;
+
+  --bueno: #39ae96;
+  --bueno-texto: #39ae96;
+  --advertencia: #cfa448;
+  --grave: #db7a58;
+  --critico: #d76073;
+  --positivo: #39ae96;
+  --negativo: #d76073;
+
+  --serie-1: #319a84;
+  --serie-2: #d05a6d;
+  --serie-3: #c2973a;
+
+  --chip-completeness: #10352d;
+  --chip-validity: #412428;
+  --chip-consistency: #1f341f;
+  --chip-integrity: #392c11;
+  --chip-uniqueness: #163527;
+  --chip-timeliness: #302f13;
+  --chip-neutro: #232c29;
+  --chip-ok: #10352d;
+  --chip-advertencia: #392c11;
+  --chip-critico: #412428;
+
+  --sombra: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --sombra-flotante: 0 12px 40px rgba(0, 0, 0, 0.6);
+}

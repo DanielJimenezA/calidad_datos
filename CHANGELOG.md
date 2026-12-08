@@ -163,6 +163,18 @@ corte 2026-11-18 publicado por v8.4.
 
 ### Cambiado · diseño
 
+- **Identidad visual del encabezado**: logotipo, bloque de título con
+  sobretítulo y lema, trama decorativa de nodos en degradado institucional y
+  tarjeta de última actualización con la fecha de corte y el origen de los
+  datos.
+- **Tarjeta de filtros** con icono por campo, controles en verde menta y
+  acciones diferenciadas en pastel.
+- **Tarjetas de indicador** con icono en bloque, separador y fondo pastel
+  asignado por la vista, nunca por el valor: el número siempre está escrito.
+- **Juego de iconos propio en SVG** (`js/ui/iconos.js`), dibujado en línea, sin
+  fuentes de icono ni dependencias externas, para que el tablero siga
+  funcionando en intranet. Son decorativos y siempre acompañan a una etiqueta.
+
 - **Paleta institucional IMSS-Bienestar 2026 en toda la interfaz.** Los tonos de
   identidad visten el cromado y los pastel —ALMENDRA, BALMORAL, SÁBILA,
   KIOSKO— forman planos, bordes y fondos de etiqueta. Los colores que codifican
@@ -172,11 +184,18 @@ corte 2026-11-18 publicado por v8.4.
   claro / 10.5 oscuro, visión normal ΔE 21.6 / 17.7; secuencial de un solo matiz
   con luminosidad monótona (ALMENDRA → 627C); los cuatro tonos de estado superan
   3:1 en los dos modos.
-- **Dos rampas secuenciales con significado fijo**: verde para cuánto se cumple
-  y vino para cuánto se incumple. El mapa de incumplimiento por módulo y
-  dimensión estaba pintado con la rampa verde, así que la celda más oscura, la
-  peor, era la más verde. Pareto y matriz de impacto, que miden incidencias,
-  también pasaron al vino.
+- **Rampa térmica semántica en todo el tablero**: rojo en el extremo malo,
+  dorado al centro y verde en el bueno, en versión pastel y construida con los
+  tres matices institucionales (vino 12°, dorado 83°, verde 176°). Se aplica a
+  las dos matrices, a las barras de ranking por módulo y por entidad, a las
+  viñetas de dimensión y a los indicadores de cumplimiento de las tablas. Las
+  escalas invertidas —incumplimiento, tasa de error— se colorean por su
+  complemento, de modo que el rojo siempre marca lo peor. Cada uso lleva su
+  leyenda de escala y el valor escrito, porque la separación de luminosidad
+  entre los extremos (ΔL 0.11) no basta por sí sola bajo protanopía. Contraste
+  mínimo del texto sobre la rampa: 5.61:1.
+- **Rampa secuencial vino** para magnitudes que no son una escala de bondad,
+  como el volumen de incidencias del Pareto y de la matriz de impacto.
 - **Cumplimiento por entidad y módulo**: matriz que abre el ranking territorial
   por módulo, que es el nivel en el que se asigna la corrección.
 - La tinta de cada celda de un mapa de calor se elige midiendo la luminancia
@@ -185,7 +204,11 @@ corte 2026-11-18 publicado por v8.4.
 - **Evolución comparada como series pequeñas repetidas.** La identidad sólo tiene
   tres familias con croma suficiente para codificar identidad, así que las cinco
   líneas de colores se sustituyeron por una gráfica por módulo con la misma
-  escala: comparar forma y nivel deja de depender del color.
+  escala: comparar forma y nivel deja de depender del color. El bloque se coloca
+  a la derecha del ranking, de modo que el nivel de cada módulo y su trayectoria
+  se leen juntos. Dentro del bloque, el módulo con menor cumplimiento encabeza a
+  ancho completo y con su eje de periodos rotulado; los demás quedan debajo en
+  dos por dos, como contexto.
 - Ningún dato se codifica sólo con color: toda gráfica lleva etiqueta directa de
   valor o su tabla equivalente, y los estados llevan icono y texto.
 - Navegación por teclado en pestañas y tablas, `aria-sort` en encabezados,

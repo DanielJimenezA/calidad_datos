@@ -9,7 +9,7 @@
  */
 
 import { el, fmt, pct } from '../core/formato.js';
-import { colorSecuencial } from '../core/tema.js';
+import { colorTermico } from '../core/tema.js';
 import { matrizImpacto, pareto, alPintar } from '../charts/graficos.js';
 import { chip, panel, vacio } from '../ui/componentes.js';
 import { avisosDeReglas, bloqueAvisos } from '../ui/avisos.js';
@@ -163,7 +163,7 @@ export function render(contenedor, datos) {
           ? el('span', { class: 'sin-dato', text: '—' })
           : el('span', {
               class: 'valor-cumplimiento',
-              style: `--tono:${colorSecuencial(fila.cumplimiento, 100)}`,
+              style: `--tono:${colorTermico(fila.cumplimiento)}`,
               text: pct(fila.cumplimiento, 1),
             }),
       valor: (fila) => (fila.cumplimiento === null ? -1 : fila.cumplimiento),

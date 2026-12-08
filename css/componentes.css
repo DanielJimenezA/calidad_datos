@@ -59,27 +59,6 @@
   display: flex;
 }
 
-.hero-indicadores .cuadricula-kpi {
-  flex: 1;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-}
-
-.hero-indicadores .kpi {
-  justify-content: center;
-  padding: 16px 18px;
-}
-
-.hero-medidor {
-  display: flex;
-  flex-direction: column;
-}
-
-.hero-medidor .medidor {
-  flex: 1;
-  justify-content: center;
-}
-
 .hero-medidor,
 .hero-indicadores {
   background: var(--superficie);
@@ -89,9 +68,14 @@
   box-shadow: var(--sombra);
 }
 
+.hero-medidor {
+  display: flex;
+  flex-direction: column;
+}
+
 .hero-titulo {
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--tinta-2);
@@ -100,7 +84,9 @@
 .medidor {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
+  flex: 1;
+  justify-content: center;
 }
 
 .medidor-svg {
@@ -111,54 +97,82 @@
 
 .medidor-valor {
   font-size: 44px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .medidor-unidad {
   font-size: 12px;
 }
 
+.medidor-detalle {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
 .medidor-banda {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 20px;
+  background: var(--chip-neutro);
   font-size: 0.9375rem;
   font-weight: 700;
 }
 
 .medidor-variacion {
-  display: block;
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-/* La cobertura del score sustituye al párrafo con la fórmula completa. */
 .medidor-cobertura {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 6px;
-  margin-top: 10px;
   font-size: 0.75rem;
   color: var(--tinta-3);
 }
 
-/* --- Indicadores --------------------------------------------------------- */
-
-.cuadricula-kpi {
+/* Dos por dos para ocupar la altura del medidor. */
+.hero-indicadores .cuadricula-kpi {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 14px;
 }
 
+/*
+ * Tarjeta de indicador: icono en bloque a la izquierda, separador y cuerpo.
+ * El fondo pastel distingue tarjetas vecinas de un vistazo; el color no
+ * codifica el valor, que siempre está escrito.
+ */
 .kpi {
-  background: var(--superficie-2);
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--kpi-fondo, var(--superficie-2));
   border: 1px solid var(--borde);
-  border-radius: var(--radio-chico);
-  padding: 14px;
+  border-radius: var(--radio);
+}
+
+.kpi-icono {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  flex: none;
+  color: var(--kpi-acento, var(--verde));
+}
+
+.kpi-cuerpo {
   display: flex;
   flex-direction: column;
   gap: 2px;
-}
-
-.kpi-acento {
-  border-top: 3px solid var(--acento, var(--verde));
+  min-width: 0;
+  padding-left: 14px;
+  border-left: 1px solid var(--borde);
 }
 
 .kpi-encabezado {
@@ -169,20 +183,24 @@
 
 .kpi-titulo {
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--tinta-2);
 }
 
 .kpi-valor {
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.1;
+  font-size: 1.875rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--kpi-acento, var(--tinta));
 }
 
 .kpi-estado,
 .kpi-variacion {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 0.8125rem;
   font-weight: 600;
 }
@@ -191,6 +209,35 @@
   font-size: 0.75rem;
   color: var(--tinta-3);
   line-height: 1.45;
+}
+
+/* Tintes pastel, asignados por la vista y no por el valor. */
+.kpi-menta {
+  --kpi-fondo: var(--chip-ok);
+  --kpi-acento: var(--verde);
+}
+
+.kpi-rosa {
+  --kpi-fondo: var(--chip-validity);
+  --kpi-acento: var(--vino);
+}
+
+.kpi-ambar {
+  --kpi-fondo: var(--chip-integrity);
+  --kpi-acento: #8a6618;
+}
+
+.kpi-salvia {
+  --kpi-fondo: var(--chip-consistency);
+  --kpi-acento: #3f6b45;
+}
+
+:root[data-tema='oscuro'] .kpi-ambar {
+  --kpi-acento: var(--dorado);
+}
+
+:root[data-tema='oscuro'] .kpi-salvia {
+  --kpi-acento: #7fb98a;
 }
 
 .ayuda {
@@ -277,11 +324,7 @@
   border-radius: 6px;
 }
 
-.vineta-ok {
-  background: var(--bueno);
-}
-
-.vineta-bajo {
+.vineta-termica {
   background: var(--serie-1);
 }
 
@@ -766,8 +809,27 @@
 /* Series pequeñas repetidas: una gráfica por módulo, misma escala. */
 .series-pequenas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
+}
+
+/* El módulo con menor cumplimiento ocupa toda la fila superior. */
+.serie-destacada {
+  grid-column: 1 / -1;
+}
+
+.serie-destacada .grafica-mini {
+  height: 240px;
+}
+
+.serie-insignia {
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--chip-critico);
+  color: var(--tinta);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .serie-pequena {
@@ -781,10 +843,13 @@
 .serie-pequena figcaption {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
   gap: 8px;
   margin-bottom: 6px;
   font-size: 0.875rem;
+}
+
+.serie-pequena figcaption .serie-pequena-valor {
+  margin-left: auto;
 }
 
 .serie-pequena-valor {
@@ -795,4 +860,91 @@
 
 .grafica-mini {
   height: 150px;
+}
+
+@media (max-width: 1100px) {
+  .series-pequenas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .series-pequenas {
+    grid-template-columns: 1fr;
+  }
+
+  .serie-destacada .grafica-mini {
+    height: 190px;
+  }
+}
+
+/*
+ * Ranking y evolución lado a lado: el nivel y su trayectoria se leen juntos.
+ * La columna derecha es más ancha porque contiene cinco gráficas.
+ */
+.fila-paneles {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+/*
+ * Las dos tarjetas igualan su alto y el ranking crece hasta llenar el suyo,
+ * en lugar de dejar un hueco bajo la columna más corta.
+ */
+.fila-paneles > .panel {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.fila-paneles > .panel > .series-pequenas {
+  flex: 1;
+}
+
+.grafica-ranking {
+  flex: 1;
+  height: auto;
+  min-height: 300px;
+}
+
+/* Dentro de la columna derecha las cuatro de contexto van en dos por dos. */
+.fila-paneles .series-pequenas {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fila-paneles .serie-destacada .grafica-mini {
+  height: 170px;
+}
+
+.fila-paneles .grafica-mini {
+  height: 118px;
+}
+
+@media (max-width: 1280px) {
+  .fila-paneles {
+    grid-template-columns: 1fr;
+  }
+
+  .grafica-ranking {
+    height: 320px;
+  }
+
+  .fila-paneles .series-pequenas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .fila-paneles .series-pequenas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .fila-paneles .series-pequenas {
+    grid-template-columns: 1fr;
+  }
 }

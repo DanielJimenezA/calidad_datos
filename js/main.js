@@ -12,6 +12,7 @@ import { calcularScore, priorizar, reglasSanas } from './core/calidad.js';
 import { el, etiquetaFecha, etiquetaPeriodo, fmt, limpiar } from './core/formato.js';
 import { estado } from './core/estado.js';
 import { modoActual } from './core/tema.js';
+import { icono } from './ui/iconos.js';
 import { redibujarTodas } from './charts/graficos.js';
 import { Filtros } from './ui/filtros.js';
 import { Pestanas } from './ui/pestanas.js';
@@ -280,6 +281,8 @@ function montarTema() {
 
 function pintarEncabezado() {
   const meta = aplicacion.meta;
+  const marcoIcono = document.getElementById('icono-corte');
+  if (marcoIcono) marcoIcono.innerHTML = icono('calendario', { tamano: 20 });
   const actualizado = document.getElementById('actualizado');
   if (actualizado) actualizado.textContent = etiquetaFecha(meta.generado);
   const corte = document.getElementById('corte');

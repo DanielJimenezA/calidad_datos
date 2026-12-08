@@ -10,7 +10,7 @@
 
 import { el, fmt, pct, pp } from '../core/formato.js';
 import { deterioroPorUnidad } from '../core/calidad.js';
-import { colorCategorico, colorSecuencial, colorVariacion } from '../core/tema.js';
+import { colorTermico, colorVariacion } from '../core/tema.js';
 import { barrasRanking, alPintar } from '../charts/graficos.js';
 import { chip, leyendaEscala, mapaCalor, panel, vacio } from '../ui/componentes.js';
 import { tabla } from '../ui/tabla.js';
@@ -62,7 +62,7 @@ export function render(contenedor, datos) {
           // codifica el cumplimiento, y teñirla además con una rampa gastaría
           // el único canal libre en información que la barra ya muestra.
           valor: fila.cumplimiento,
-          color: colorCategorico(1),
+          color: colorTermico(fila.cumplimiento ?? 0),
           detalle: `${pct(fila.cumplimiento)} · ${fmt(fila.noCumple)} incidencias · ${fmt(
             fila.unidades
           )} unidades con registros`,
@@ -114,14 +114,14 @@ export function render(contenedor, datos) {
               valor: valorCelda,
               etiquetaValor: (valor) => `${valor.toFixed(1)} %`,
               maximo: 100,
-              tono: 'verde',
+              tono: 'termica',
               onClick: (fila, columna) =>
                 datos.onFiltro({
                   entidad: fila.codigo,
                   modulo: cubo.modulos[columna.id],
                 }),
             }),
-            leyendaEscala('0 %', '100 %', 'Cumplimiento'),
+            leyendaEscala('0 %', '100 %', 'Cumplimiento', 'termica'),
             el('p', {
               class: 'nota',
               text:
@@ -299,7 +299,7 @@ export function render(contenedor, datos) {
           ? el('span', { class: 'sin-dato', text: '—' })
           : el('span', {
               class: 'valor-cumplimiento',
-              style: `--tono:${colorSecuencial(fila.cumplimiento, 100)}`,
+              style: `--tono:${colorTermico(fila.cumplimiento)}`,
               text: pct(fila.cumplimiento, 1),
             }),
       valor: (fila) => (fila.cumplimiento === null ? -1 : fila.cumplimiento),

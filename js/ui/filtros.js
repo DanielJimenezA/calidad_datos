@@ -12,6 +12,7 @@
  */
 
 import { el, etiquetaPeriodo, limpiar, norm } from '../core/formato.js';
+import { icono } from './iconos.js';
 
 /** Opciones de un select, con grupo opcional. */
 function opciones(select, valores, { todos, seleccionado } = {}) {
@@ -131,46 +132,49 @@ export class Filtros {
       this.unidadesConteo
     );
 
-    const campo = (etiqueta, control, ayuda) =>
+    const campo = (etiqueta, control, nombreIcono) =>
       el('div', { class: 'campo' }, [
-        el('label', { for: control.id, text: etiqueta }),
+        el('label', { for: control.id, html: `${icono(nombreIcono)}<span>${etiqueta}</span>` }),
         control,
-        ayuda ? el('small', { class: 'campo-ayuda', text: ayuda }) : null,
       ]);
 
     limpiar(this.contenedor).append(
       el('div', { class: 'filtros-fila' }, [
-        campo('Módulo', this.selModulo),
-        campo('Entidad', this.selEntidad),
+        campo('Módulo', this.selModulo, 'modulo'),
+        campo('Entidad', this.selEntidad, 'entidad'),
+        campo('Regla', this.selRegla, 'regla'),
         el('div', { class: 'campo campo-unidades' }, [
-          el('span', { class: 'campo-etiqueta', id: 'etiqueta-unidades' }, ['Unidad médica']),
+          el('span', {
+            class: 'campo-etiqueta',
+            id: 'etiqueta-unidades',
+            html: `${icono('unidad')}<span>CLUES / nombre de unidad</span>`,
+          }),
           this.unidadesBoton,
           this.unidadesPanel,
         ]),
-        campo('Dimensión de calidad', this.selDimension),
-        campo('Regla', this.selRegla),
+        campo('Dimensión de calidad', this.selDimension, 'porcentaje'),
+        campo('Vista temporal', this.selGranularidad, 'vista'),
       ]),
       el('div', { class: 'filtros-fila filtros-periodo' }, [
-        campo('Vista temporal', this.selGranularidad),
-        campo('Desde', this.selDesde),
-        campo('Hasta', this.selHasta),
+        campo('Periodo inicial', this.selDesde, 'calendario'),
+        campo('Periodo final', this.selHasta, 'calendario'),
         el('div', { class: 'filtros-acciones' }, [
           el('button', {
             type: 'button',
-            class: 'boton-suave',
-            text: 'Últimos 12 periodos',
+            class: 'boton-suave boton-rosa',
+            html: `${icono('extremos', { tamano: 18 })}<span>Últimos 12 periodos</span>`,
             onclick: () => this.ultimosPeriodos(12),
           }),
           el('button', {
             type: 'button',
-            class: 'boton-suave',
-            text: 'Todo el histórico',
+            class: 'boton-suave boton-ambar',
+            html: `${icono('restablecer', { tamano: 18 })}<span>Todo el histórico</span>`,
             onclick: () => this.todoElHistorico(),
           }),
           el('button', {
             type: 'button',
-            class: 'boton-suave',
-            text: 'Restablecer',
+            class: 'boton-primario',
+            html: `${icono('restablecer', { tamano: 18 })}<span>Restablecer filtros</span>`,
             onclick: () => {
               this.estado.restablecer(this.periodosUtiles());
               this.sincronizar();

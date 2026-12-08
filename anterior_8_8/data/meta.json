@@ -1,0 +1,2970 @@
+{
+ "version": "9.0.0",
+ "formato_cubo": "2.0",
+ "reglas_version": "v9-reglas",
+ "generado": "2026-12-04T10:56:43",
+ "fuente": {
+  "origen": "migracion_v8.4",
+  "corte": "2026-11-18",
+  "generado_v8": "2026-11-18T18:18:14",
+  "reglas_version_v8": "v6-reglas",
+  "nota": "Datos migrados del último corte de v8.4. El detalle por motivo de incumplimiento y las dimensiones de integridad, unicidad y oportunidad requieren reprocesar las cinco fuentes con v9."
+ },
+ "modelo_calidad": {
+  "dimensiones": [
+   {
+    "id": "completeness",
+    "nombre": "Completitud",
+    "descripcion": "El dato obligatorio está presente.",
+    "peso": 0.25,
+    "orden": 1
+   },
+   {
+    "id": "validity",
+    "nombre": "Validez",
+    "descripcion": "El dato se ajusta al formato, tipo o dominio esperado.",
+    "peso": 0.25,
+    "orden": 2
+   },
+   {
+    "id": "consistency",
+    "nombre": "Consistencia",
+    "descripcion": "Los atributos del registro son coherentes entre sí.",
+    "peso": 0.2,
+    "orden": 3
+   },
+   {
+    "id": "integrity",
+    "nombre": "Integridad",
+    "descripcion": "Las claves corresponden a entidades existentes en catálogo.",
+    "peso": 0.15,
+    "orden": 4
+   },
+   {
+    "id": "uniqueness",
+    "nombre": "Unicidad",
+    "descripcion": "El registro no está duplicado dentro de su módulo.",
+    "peso": 0.1,
+    "orden": 5
+   },
+   {
+    "id": "timeliness",
+    "nombre": "Oportunidad",
+    "descripcion": "La fecha del evento es plausible y está dentro de ventana.",
+    "peso": 0.05,
+    "orden": 6
+   }
+  ],
+  "bandas": [
+   {
+    "id": "excelente",
+    "nombre": "Excelente",
+    "min": 95,
+    "color": "verde"
+   },
+   {
+    "id": "buena",
+    "nombre": "Buena",
+    "min": 85,
+    "color": "verde-claro"
+   },
+   {
+    "id": "moderada",
+    "nombre": "Riesgo moderado",
+    "min": 70,
+    "color": "ambar"
+   },
+   {
+    "id": "critica",
+    "nombre": "Crítica",
+    "min": 0,
+    "color": "rojo"
+   }
+  ],
+  "formula": "Cumplimiento de dimensión = Σ CUMPLE / Σ (CUMPLE + NO CUMPLE) sobre las reglas sanas de la dimensión. Data Quality Score = Σ (peso_dimensión × cumplimiento_dimensión) / Σ pesos de las dimensiones con evaluaciones. NO APLICA nunca entra al denominador; las reglas informativas, sospechosas o sin evaluar quedan fuera del score."
+ },
+ "modulos": [
+  "MOCE",
+  "Urgencias",
+  "Egresos",
+  "Cirugías",
+  "Egresos UCI"
+ ],
+ "entidades": [
+  {
+   "codigo": "BC",
+   "nombre": "Baja California"
+  },
+  {
+   "codigo": "BS",
+   "nombre": "Baja California Sur"
+  },
+  {
+   "codigo": "CC",
+   "nombre": "Campeche"
+  },
+  {
+   "codigo": "CM",
+   "nombre": "Colima"
+  },
+  {
+   "codigo": "CS",
+   "nombre": "Chiapas"
+  },
+  {
+   "codigo": "DF",
+   "nombre": "Ciudad de México"
+  },
+  {
+   "codigo": "GR",
+   "nombre": "Guerrero"
+  },
+  {
+   "codigo": "GT",
+   "nombre": "Guanajuato"
+  },
+  {
+   "codigo": "HG",
+   "nombre": "Hidalgo"
+  },
+  {
+   "codigo": "MC",
+   "nombre": "México"
+  },
+  {
+   "codigo": "MN",
+   "nombre": "Michoacán"
+  },
+  {
+   "codigo": "MS",
+   "nombre": "Morelos"
+  },
+  {
+   "codigo": "NT",
+   "nombre": "Nayarit"
+  },
+  {
+   "codigo": "OC",
+   "nombre": "Oaxaca"
+  },
+  {
+   "codigo": "PL",
+   "nombre": "Puebla"
+  },
+  {
+   "codigo": "SR",
+   "nombre": "Sonora"
+  },
+  {
+   "codigo": "TC",
+   "nombre": "Tabasco"
+  },
+  {
+   "codigo": "TL",
+   "nombre": "Tlaxcala"
+  },
+  {
+   "codigo": "TS",
+   "nombre": "Tamaulipas"
+  },
+  {
+   "codigo": "YN",
+   "nombre": "Yucatán"
+  },
+  {
+   "codigo": "ZS",
+   "nombre": "Zacatecas"
+  }
+ ],
+ "unidades": [
+  {
+   "clues": "BCIMB000355",
+   "nombre": "HOSPITAL GENERAL DE MEXICALI",
+   "municipio": "MEXICALI",
+   "entidad": "BAJA CALIFORNIA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "BCIMB000734",
+   "nombre": "HOSPITAL GENERAL TIJUANA",
+   "municipio": "TIJUANA",
+   "entidad": "BAJA CALIFORNIA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "BSIMB000346",
+   "nombre": "HOSPITAL GENERAL  RAÚL A. CARRILLO",
+   "municipio": "LOS CABOS",
+   "entidad": "BAJA CALIFORNIA SUR",
+   "en_catalogo": true
+  },
+  {
+   "clues": "BSIMB000503",
+   "nombre": "HOSPITAL COMUNITARIO DE LORETO",
+   "municipio": "LORETO",
+   "entidad": "BAJA CALIFORNIA SUR",
+   "en_catalogo": true
+  },
+  {
+   "clues": "BSIMB000520",
+   "nombre": "UNEME HEMODIÁLISIS",
+   "municipio": "LA PAZ",
+   "entidad": "BAJA CALIFORNIA SUR",
+   "en_catalogo": true
+  },
+  {
+   "clues": "BSIMB000643",
+   "nombre": "HOSPITAL GENERAL DE CABO SAN LUCAS",
+   "municipio": "LOS CABOS",
+   "entidad": "BAJA CALIFORNIA SUR",
+   "en_catalogo": true
+  },
+  {
+   "clues": "BSIMB000672",
+   "nombre": "B. HOSPITAL GENERAL CON ESPECIALIDADES JUAN MARÍA DE SALVATIERRA",
+   "municipio": "LA PAZ",
+   "entidad": "BAJA CALIFORNIA SUR",
+   "en_catalogo": true
+  },
+  {
+   "clues": "BSIMB000754",
+   "nombre": "HOSPITAL GENERAL DE CIUDAD CONSTITUCIÓN",
+   "municipio": "COMONDU",
+   "entidad": "BAJA CALIFORNIA SUR",
+   "en_catalogo": true
+  },
+  {
+   "clues": "BSIMB000766",
+   "nombre": "CENTRO ESTATAL DE ONCOLOGÍA \"DR. RUBÉN CARDOZA MACÍAS\"",
+   "municipio": "LA PAZ",
+   "entidad": "BAJA CALIFORNIA SUR",
+   "en_catalogo": true
+  },
+  {
+   "clues": "BSIMB000783",
+   "nombre": "HOSPITAL PSIQUIÁTRICO DE BAJA CALIFORNIA SUR",
+   "municipio": "LA PAZ",
+   "entidad": "BAJA CALIFORNIA SUR",
+   "en_catalogo": true
+  },
+  {
+   "clues": "BSIMB000812",
+   "nombre": "HOSPITAL GENERAL DE SANTA ROSALÍA",
+   "municipio": "MULEGE",
+   "entidad": "BAJA CALIFORNIA SUR",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CCIMB000073",
+   "nombre": "HOSPITAL DR. MANUEL CAMPOS",
+   "municipio": "CAMPECHE",
+   "entidad": "CAMPECHE",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CCIMB000143",
+   "nombre": "HOSPITAL PSIQUIÁTRICO DE CAMPECHE",
+   "municipio": "CAMPECHE",
+   "entidad": "CAMPECHE",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CCIMB000172",
+   "nombre": "H.G. MA. SOCORRO QUIROGA AGUILAR",
+   "municipio": "CARMEN",
+   "entidad": "CAMPECHE",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CCIMB000266",
+   "nombre": "HOSPITAL COMUNITARIO DE CHAMPOTÓN \"DR.JOSÉ E. NAZAR RAIDEN\"",
+   "municipio": "CHAMPOTON",
+   "entidad": "CAMPECHE",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CCIMB000674",
+   "nombre": "HOSPITAL COMUNITARIO DE CANDELARIA",
+   "municipio": "CANDELARIA",
+   "entidad": "CAMPECHE",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CCIMB000831",
+   "nombre": "HOSPITAL  COMUNITARIO DE  HOPELCHEN",
+   "municipio": "HOPELCHEN",
+   "entidad": "CAMPECHE",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CCIMB000942",
+   "nombre": "HOSPITAL DE PALIZADA",
+   "municipio": "PALIZADA",
+   "entidad": "CAMPECHE",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CCIMB000966",
+   "nombre": "HOSPITAL DE SABANCUY",
+   "municipio": "CARMEN",
+   "entidad": "CAMPECHE",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CCIMB001164",
+   "nombre": "HOSPITAL INTEGRAL XPUJIL",
+   "municipio": "CALAKMUL",
+   "entidad": "CAMPECHE",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CCIMB001526",
+   "nombre": "HOSPITAL GENERAL DE ESPECIALIDADES DR. JAVIER BUENFIL OSORIO",
+   "municipio": "CAMPECHE",
+   "entidad": "CAMPECHE",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CCIMB001531",
+   "nombre": "HOSPITAL GENERAL DE ESCARCEGA DR. JANELL ROMERO AGUILAR",
+   "municipio": "ESCARCEGA",
+   "entidad": "CAMPECHE",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CMIMB000103",
+   "nombre": "HOSPITAL REGIONAL UNIVERSITARIO",
+   "municipio": "COLIMA",
+   "entidad": "COLIMA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CMIMB000470",
+   "nombre": "HOSPITAL GENERAL IXTLÁHUACAN",
+   "municipio": "IXTLAHUACAN",
+   "entidad": "COLIMA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CMIMB000844",
+   "nombre": "HOSPITAL GENERAL TECOMÁN DR. JOSÉ F. RIVAS GUZMÁN",
+   "municipio": "TECOMAN",
+   "entidad": "COLIMA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CMIMB001141",
+   "nombre": "HOSPITAL GENERAL DE MANZANILLO",
+   "municipio": "MANZANILLO",
+   "entidad": "COLIMA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CMIMB001153",
+   "nombre": "HOSPITAL MATERNO INFANTIL",
+   "municipio": "VILLA DE ALVAREZ",
+   "entidad": "COLIMA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CMIMB001445",
+   "nombre": "INSTITUTO ESTATAL DE CANCEROLOGÍA LIC. CARLOS DE LA MADRID VIRGEN",
+   "municipio": "COLIMA",
+   "entidad": "COLIMA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB000023",
+   "nombre": "H. B. C. MANUEL VELASCO SUAREZ ACALA",
+   "municipio": "ACALA",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB000151",
+   "nombre": "H. B. C. DE ÁNGEL ALBINO CORZO",
+   "municipio": "ANGEL ALBINO CORZO",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB000175",
+   "nombre": "HOSPITAL GENERAL JUÁREZ ARRIAGA",
+   "municipio": "ARRIAGA",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB000373",
+   "nombre": "H. B. C. DE CINTALAPA DE FIGUEROA",
+   "municipio": "CINTALAPA DE FIGUEROA",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB000460",
+   "nombre": "HOSPITAL GENERAL MARÍA IGNACIA GANDULFO COMITAN",
+   "municipio": "COMITAN DE DOMINGUEZ",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB001073",
+   "nombre": "HOSPITAL GENERAL HUIXTLA",
+   "municipio": "HUIXTLA",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB001300",
+   "nombre": "H. B. C. DE LAS MARGARITAS",
+   "municipio": "LAS MARGARITAS",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB001732",
+   "nombre": "HOSPITAL GENERAL PALENQUE",
+   "municipio": "PALENQUE",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB001884",
+   "nombre": "HOSPITAL GENERAL PICHUCALCO",
+   "municipio": "PICHUCALCO",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB002152",
+   "nombre": "HOSPITAL BÁSICO COMUNITARIO SALTO DE AGUA",
+   "municipio": "SALTO DE AGUA",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB002234",
+   "nombre": "HOSPITAL DE LA MUJER SAN CRISTÓBAL DE LAS CASAS",
+   "municipio": "SAN CRISTOBAL DE LAS CASAS",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB002683",
+   "nombre": "H. B. C. DE TILA",
+   "municipio": "TILA",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB002753",
+   "nombre": "HOSPITAL GENERAL DR. JUAN C. CORZO TONALÁ",
+   "municipio": "TONALA",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB002980",
+   "nombre": "HOSPITAL REGIONAL DR. RAFAEL PASCASIO GAMBOA TUXTLA",
+   "municipio": "TUXTLA GUTIERREZ",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB003506",
+   "nombre": "HOSPITAL REGIONAL DE ALTA ESPECIALIDAD CIUDAD SALUD",
+   "municipio": "TAPACHULA",
+   "entidad": "HRAE",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB003511",
+   "nombre": "HOSPITAL DE ESPECIALIDADES PEDIÁTRICAS",
+   "municipio": "TUXTLA GUTIERREZ",
+   "entidad": "HRAE",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB003605",
+   "nombre": "UNIDAD DE ATENCIÓN A LA SALUD MENTAL SAN AGUSTÍN",
+   "municipio": "TUXTLA GUTIERREZ",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB003622",
+   "nombre": "HOSPITAL GENERAL DE REFORMA",
+   "municipio": "REFORMA",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB003646",
+   "nombre": "HOSPITAL BÁSICO COMUNITARIO 12 CAMAS \"BERRIOZABAL\"",
+   "municipio": "BERRIOZABAL",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB003675",
+   "nombre": "HOSPITAL GENERAL YAJALÓN \"DR. JOSE MANUEL VELASCO SILES\"",
+   "municipio": "YAJALON",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB003680",
+   "nombre": "HOSPITAL GENERAL TAPACHULA",
+   "municipio": "TAPACHULA",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB003692",
+   "nombre": "HOSPITAL BASICO COMUNITARIO SIMOJOVEL",
+   "municipio": "SIMOJOVEL",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB003704",
+   "nombre": "HOSPITAL BÁSICO COMUNITARIO LAS ROSAS",
+   "municipio": "LAS ROSAS",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB003716",
+   "nombre": "HOSPITAL BASICO COMUNITARIO DE CHIAPA DE CORZO",
+   "municipio": "CHIAPA DE CORZO",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB003926",
+   "nombre": "HOSPITAL BÁSICO COMUNITARIO DE AMATÁN",
+   "municipio": "AMATAN",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB004626",
+   "nombre": "H. B. C. DEL PORVENIR",
+   "municipio": "EL PORVENIR",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB004631",
+   "nombre": "H. B. C. DE REVOLUCIÓN MEXICANA",
+   "municipio": "VILLA CORZO",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB004643",
+   "nombre": "HOSPITAL BÁSICO COMUNITARIO, TAPILULA",
+   "municipio": "TAPILULA",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB004713",
+   "nombre": "H. B. C. DE LARRAINZAR",
+   "municipio": "LARRAINZAR",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB004725",
+   "nombre": "H. B. C. DE SANTO DOMINGO",
+   "municipio": "OCOSINGO",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB005483",
+   "nombre": "H. B. C.  DR. RAFAEL ALFARO GONZÁLEZ PIJIJIAPAN",
+   "municipio": "PIJIJIAPAN",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB005495",
+   "nombre": "H. B. C. DE TEOPISCA",
+   "municipio": "TEOPISCA",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB005500",
+   "nombre": "HOSPITAL DE LAS CULTURAS SAN CRISTOBAL DE LAS CASAS",
+   "municipio": "SAN CRISTOBAL DE LAS CASAS",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB005512",
+   "nombre": "HOSPITAL DE LA MUJER COMITÁN",
+   "municipio": "COMITAN DE DOMINGUEZ",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB005524",
+   "nombre": "H. B. C. DE FRONTERA COMALAPA",
+   "municipio": "FRONTERA COMALAPA",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB005536",
+   "nombre": "H. B. C. DE CHALCHIHUITÁN",
+   "municipio": "CHALCHIHUITAN",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB005582",
+   "nombre": "HOSPITAL GENERAL BICENTENARIO VILLAFLORES",
+   "municipio": "VILLAFLORES",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB005891",
+   "nombre": "HOSPITAL BÁSICO COMUNITARIO OSTUACAN, CHIAPAS",
+   "municipio": "OSTUACAN",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB006113",
+   "nombre": "HOSPITAL BÁSICO COMUNITARIO DE OXCHUC",
+   "municipio": "OXCHUC",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB006125",
+   "nombre": "H. B. C. DE SAN JUAN CHAMULA",
+   "municipio": "CHAMULA",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB006241",
+   "nombre": "H. B. C. DE OCOSINGO",
+   "municipio": "OCOSINGO",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "CSIMB006533",
+   "nombre": "HOSPITAL CHIAPAS NOS UNE DR. JESUS GILBERTO GOMEZ MAZA",
+   "municipio": "TUXTLA GUTIERREZ",
+   "entidad": "CHIAPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMB000026",
+   "nombre": "HOSPITAL PEDIÁTRICO AZCAPOTZALCO",
+   "municipio": "AZCAPOTZALCO",
+   "entidad": "CIUDAD DE MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMB000183",
+   "nombre": "HOSPITAL PEDIÁTRICO COYOACÁN",
+   "municipio": "COYOACAN",
+   "entidad": "CIUDAD DE MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMB000410",
+   "nombre": "HOSPITAL PEDIÁTRICO SAN JUAN DE ARAGÓN",
+   "municipio": "GUSTAVO A. MADERO",
+   "entidad": "CIUDAD DE MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMB000451",
+   "nombre": "HOSPITAL GENERAL VILLA",
+   "municipio": "GUSTAVO A. MADERO",
+   "entidad": "CIUDAD DE MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMB000842",
+   "nombre": "HOSPITAL GENERAL IZTAPALAPA",
+   "municipio": "IZTAPALAPA",
+   "entidad": "CIUDAD DE MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMB001385",
+   "nombre": "HOSPITAL MATERNO INFANTIL TLÁHUAC",
+   "municipio": "TLAHUAC",
+   "entidad": "CIUDAD DE MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMB001706",
+   "nombre": "HOSPITAL MATERNO PEDIÁTRICO XOCHIMILCO",
+   "municipio": "XOCHIMILCO",
+   "entidad": "CIUDAD DE MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMB001822",
+   "nombre": "HOSPITAL GENERAL XOCO",
+   "municipio": "BENITO JUAREZ",
+   "entidad": "CIUDAD DE MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMB001921",
+   "nombre": "HOSPITAL PEDIÁTRICO PERALVILLO",
+   "municipio": "CUAUHTEMOC",
+   "entidad": "CIUDAD DE MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMB002003",
+   "nombre": "HOSPITAL PEDIÁTRICO TACUBAYA",
+   "municipio": "MIGUEL HIDALGO",
+   "entidad": "CIUDAD DE MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMB002015",
+   "nombre": "HOSPITAL PEDIÁTRICO LEGARIA",
+   "municipio": "MIGUEL HIDALGO",
+   "entidad": "CIUDAD DE MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMB002020",
+   "nombre": "HOSPITAL GENERAL DR. RUBÉN LEÑERO",
+   "municipio": "MIGUEL HIDALGO",
+   "entidad": "CIUDAD DE MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMB002090",
+   "nombre": "HOSPITAL MATERNO INFANTIL INGUARÁN",
+   "municipio": "VENUSTIANO CARRANZA",
+   "entidad": "CIUDAD DE MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMB002114",
+   "nombre": "HOSPITAL GENERAL BALBUENA",
+   "municipio": "VENUSTIANO CARRANZA",
+   "entidad": "CIUDAD DE MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMB002266",
+   "nombre": "HOSPITAL DE ESPECIALIDADES DE LA CIUDAD DE MEXICO DR. BELISARIO DOMÍNGUEZ",
+   "municipio": "IZTAPALAPA",
+   "entidad": "CIUDAD DE MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMB002341",
+   "nombre": "HOSPITAL GENERAL TOPILEJO",
+   "municipio": "TLALPAN",
+   "entidad": "CIUDAD DE MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMB002353",
+   "nombre": "HOSPITAL ONCOLÓGICO PARA LA MUJER DE LA CIUDAD DE MÉXICO",
+   "municipio": "GUSTAVO A. MADERO",
+   "entidad": "CIUDAD DE MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMB002662",
+   "nombre": "HOSPITAL GENERAL TLÁHUAC",
+   "municipio": "TLAHUAC",
+   "entidad": "CIUDAD DE MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMB002674",
+   "nombre": "HOSPITAL GENERAL AJUSCO MEDIO",
+   "municipio": "TLALPAN",
+   "entidad": "CIUDAD DE MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "DFIMS000580",
+   "nombre": "Nombre no disponible",
+   "municipio": "",
+   "entidad": "",
+   "en_catalogo": false
+  },
+  {
+   "clues": "GRIMB000934",
+   "nombre": "HOSPITAL BÁSICO COMUNITARIO ALCOZAUCA DE GUERRERO",
+   "municipio": "ALCOZAUCA DE GUERRERO",
+   "entidad": "GUERRERO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "GRIMB001436",
+   "nombre": "DR. JUVENTINO RODRÍGUEZ GARCÍA",
+   "municipio": "ATOYAC DE ALVAREZ",
+   "entidad": "GUERRERO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "GRIMB002030",
+   "nombre": "HOSPITAL BÁSICO COMUNITARIO COAHUAYUTLA DE GUERRERO",
+   "municipio": "COAHUAYUTLA DE JOSE MARIA IZAZAGA",
+   "entidad": "GUERRERO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "GTIMB000020",
+   "nombre": "CENTRO DE EXCELENCIA EN PARTERÍA Y BIENESTAR",
+   "municipio": "SAN MIGUEL DE ALLENDE",
+   "entidad": "GUANAJUATO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "HGIMB000151",
+   "nombre": "HOSPITAL GENERAL ACTOPAN",
+   "municipio": "ACTOPAN",
+   "entidad": "HIDALGO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "HGIMB000431",
+   "nombre": "HOSPITAL INTEGRAL ATLAPEXCO",
+   "municipio": "ATLAPEXCO",
+   "entidad": "HIDALGO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "HGIMB001394",
+   "nombre": "HOSPITAL GENERAL HUICHAPAN",
+   "municipio": "HUICHAPAN",
+   "entidad": "HIDALGO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "HGIMB001481",
+   "nombre": "HOSPITAL GENERAL DEL VALLE DEL MEZQUITAL IXMIQUILPAN",
+   "municipio": "IXMIQUILPAN",
+   "entidad": "HIDALGO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "HGIMB001686",
+   "nombre": "HOSPITAL INTEGRAL JACALA",
+   "municipio": "JACALA DE LEDEZMA",
+   "entidad": "HIDALGO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "HGIMB002036",
+   "nombre": "HOSPITAL INTEGRAL CINTA LARGA",
+   "municipio": "MIXQUIAHUALA DE JUAREZ",
+   "entidad": "HIDALGO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "HGIMB002304",
+   "nombre": "HOSPITAL GENERAL PACHUCA",
+   "municipio": "PACHUCA DE SOTO",
+   "entidad": "HIDALGO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "HGIMB002572",
+   "nombre": "HOSPITAL REGIONAL OTOMI TEPEHUA",
+   "municipio": "SAN BARTOLO TUTOTEPEC",
+   "entidad": "HIDALGO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "HGIMB004561",
+   "nombre": "HOSPITAL ZIMAPÁN",
+   "municipio": "ZIMAPAN",
+   "entidad": "HIDALGO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "HGIMB004573",
+   "nombre": "HOSPITAL MATERNO INFANTIL",
+   "municipio": "PACHUCA DE SOTO",
+   "entidad": "HIDALGO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "HGIMB004795",
+   "nombre": "HOSPITAL INTEGRAL DE TLANCHINOL",
+   "municipio": "TLANCHINOL",
+   "entidad": "HIDALGO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "HGIMB004800",
+   "nombre": "HOSPITAL GENERAL DE APAN",
+   "municipio": "APAN",
+   "entidad": "HIDALGO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "HGIMB004812",
+   "nombre": "HOSPITAL GENERAL DE LA HUASTECA",
+   "municipio": "HUEJUTLA DE REYES",
+   "entidad": "HIDALGO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "HGIMB004824",
+   "nombre": "HOSPITAL GENERAL TULA",
+   "municipio": "TULA DE ALLENDE",
+   "entidad": "HIDALGO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "HGIMB004841",
+   "nombre": "HOSPITAL BÁSICO COMUNITARIO HUEHUETLA",
+   "municipio": "HUEHUETLA",
+   "entidad": "HIDALGO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "HGIMB004952",
+   "nombre": "HOSPITAL IMSS BIENESTAR METZTITLÁN",
+   "municipio": "METZTITLAN",
+   "entidad": "HIDALGO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "HGIMB005005",
+   "nombre": "HOSPITAL GENERAL DE TULANCINGO",
+   "municipio": "SANTIAGO TULANTEPEC DE LUGO GUERRERO",
+   "entidad": "HIDALGO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "HGIMB005034",
+   "nombre": "VILLA OCARANZA",
+   "municipio": "TOLCAYUCA",
+   "entidad": "HIDALGO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MCIMB001515",
+   "nombre": "HOSPITAL GENERAL DE CHALCO",
+   "municipio": "CHALCO",
+   "entidad": "MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MCIMB001841",
+   "nombre": "H.G. CHIMALHUACÁN",
+   "municipio": "CHIMALHUACAN",
+   "entidad": "MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MCIMB003895",
+   "nombre": "H.G. DR. GUSTAVO BAZ PRADA",
+   "municipio": "NEZAHUALCOYOTL",
+   "entidad": "MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MCIMB006181",
+   "nombre": "HM TEPETLIXPA HERMENEGILDO GALEANA, BICENTENARIO",
+   "municipio": "TEPETLIXPA",
+   "entidad": "MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MCIMB008824",
+   "nombre": "HOSPITAL MUNICIPAL TECAMAC LIC. CÉSAR CAMACHO QUIROZ",
+   "municipio": "TECAMAC",
+   "entidad": "MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MCIMB009203",
+   "nombre": "HOSPITAL GENERAL LAS AMÉRICAS",
+   "municipio": "ECATEPEC DE MORELOS",
+   "entidad": "MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MCIMB009215",
+   "nombre": "HOSPITAL GENERAL LA PERLA NEZAHUALCOYOTL",
+   "municipio": "NEZAHUALCOYOTL",
+   "entidad": "MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MCIMB009536",
+   "nombre": "HOSPITAL GENERAL CHIMALHUACÁN SAN AGUSTÍN",
+   "municipio": "CHIMALHUACAN",
+   "entidad": "MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MCIMB009676",
+   "nombre": "HOSPITAL MATERNO DE TEXCOCO",
+   "municipio": "TEXCOCO",
+   "entidad": "MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MCIMB010825",
+   "nombre": "HOSPITAL MUNICIPAL IXTAPALUCA LEONA VICARIO BICENTENARIO",
+   "municipio": "IXTAPALUCA",
+   "entidad": "MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MCIMB011945",
+   "nombre": "H.G. TEXCOCO GUADALUPE VICTORIA BICENTENARIO",
+   "municipio": "TEXCOCO",
+   "entidad": "MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MCIMB011986",
+   "nombre": "HOSPITAL MATERNO INFANTIL CHALCO JOSÉFA ORTÍZ DE DOMÍNGUEZ",
+   "municipio": "CHALCO",
+   "entidad": "MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MCIMB012143",
+   "nombre": "HOSPITAL MATERNO INFANTIL MIGUEL HIDALGO Y COSTILLA LOS REYES LA PAZ",
+   "municipio": "LA PAZ",
+   "entidad": "MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MCIMB012476",
+   "nombre": "HOSPITAL GENERAL ATENCO “FRANCISCO ALTAMIRANO NÚÑEZ”",
+   "municipio": "ATENCO",
+   "entidad": "MÉXICO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MNIMB001420",
+   "nombre": "HOSPITAL PSIQUIATRICO \"DR. JOSÉ TORRES OROZCO\"",
+   "municipio": "MORELIA",
+   "entidad": "MICHOACÁN",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MNIMB004734",
+   "nombre": "HOSPITAL GENERAL APATZINGAN",
+   "municipio": "APATZINGAN",
+   "entidad": "MICHOACÁN",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MSIMB000292",
+   "nombre": "HOSPITAL GENERAL DE CUAUTLA",
+   "municipio": "CUAUTLA",
+   "entidad": "MORELOS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MSIMB000386",
+   "nombre": "HG DE CUERNAVACA DR. JOSE G. PARRES",
+   "municipio": "CUERNAVACA",
+   "entidad": "MORELOS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MSIMB000806",
+   "nombre": "HG DE JOJUTLA DR. ERNESTO MEANA SAN ROMÁN",
+   "municipio": "JOJUTLA",
+   "entidad": "MORELOS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MSIMB001243",
+   "nombre": "HG DE TETECALA DR. RODOLFO BECERRIL DE LA PAZ",
+   "municipio": "TETECALA",
+   "entidad": "MORELOS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MSIMB001820",
+   "nombre": "HC PUENTE DE IXTLA DR. FERNANDO R. VIZCARRA",
+   "municipio": "PUENTE DE IXTLA",
+   "entidad": "MORELOS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MSIMB001844",
+   "nombre": "HOSPITAL DE LA MUJER",
+   "municipio": "YAUTEPEC",
+   "entidad": "MORELOS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MSIMB001856",
+   "nombre": "HOSPITAL GENERAL DE TEMIXCO",
+   "municipio": "TEMIXCO",
+   "entidad": "MORELOS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MSIMB001861",
+   "nombre": "HC DE OCUITUCO",
+   "municipio": "OCUITUCO",
+   "entidad": "MORELOS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MSIMB002112",
+   "nombre": "HC DE JONACATEPEC",
+   "municipio": "JONACATEPEC DE LEANDRO VALLE",
+   "entidad": "MORELOS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MSIMB002235",
+   "nombre": "HOSPITAL DEL NIÑO MORELENSE",
+   "municipio": "EMILIANO ZAPATA",
+   "entidad": "MORELOS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MSIMB002351",
+   "nombre": "HOSPITAL GENERAL DE AXOCHIAPAN",
+   "municipio": "AXOCHIAPAN",
+   "entidad": "MORELOS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "MSIMB002515",
+   "nombre": "HOSPITAL GENERAL DE JIUTEPEC",
+   "municipio": "JIUTEPEC",
+   "entidad": "MORELOS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "NTIMB000015",
+   "nombre": "HOSPITAL DE LA MUJER",
+   "municipio": "TEPIC",
+   "entidad": "NAYARIT",
+   "en_catalogo": true
+  },
+  {
+   "clues": "NTIMB000020",
+   "nombre": "HOSPITAL INTEGRAL ACAPONETA",
+   "municipio": "ACAPONETA",
+   "entidad": "NAYARIT",
+   "en_catalogo": true
+  },
+  {
+   "clues": "NTIMB000353",
+   "nombre": "HOSPITAL INTEGRAL IXTLÁN DEL RÍO",
+   "municipio": "IXTLAN DEL RIO",
+   "entidad": "NAYARIT",
+   "en_catalogo": true
+  },
+  {
+   "clues": "NTIMB000510",
+   "nombre": "HOSPITAL MIXTO JESÚS MARÍA",
+   "municipio": "DEL NAYAR",
+   "entidad": "NAYARIT",
+   "en_catalogo": true
+  },
+  {
+   "clues": "NTIMB000551",
+   "nombre": "HOSPITAL GENERAL ROSAMORADA",
+   "municipio": "ROSAMORADA",
+   "entidad": "NAYARIT",
+   "en_catalogo": true
+  },
+  {
+   "clues": "NTIMB001654",
+   "nombre": "HOSPITAL GENERAL SAN FRANCISCO",
+   "municipio": "BAHIA DE BANDERAS",
+   "entidad": "NAYARIT",
+   "en_catalogo": true
+  },
+  {
+   "clues": "NTIMB001765",
+   "nombre": "CENTRO ESTATAL DE CANCEROLOGÍA",
+   "municipio": "TEPIC",
+   "entidad": "NAYARIT",
+   "en_catalogo": true
+  },
+  {
+   "clues": "NTIMB002202",
+   "nombre": "HOSPITAL INTEGRAL PUENTE DE CAMOTLÁN",
+   "municipio": "LA YESCA",
+   "entidad": "NAYARIT",
+   "en_catalogo": true
+  },
+  {
+   "clues": "NTIMB002540",
+   "nombre": "UNIDAD DE HEMODIÁLISIS",
+   "municipio": "TEPIC",
+   "entidad": "NAYARIT",
+   "en_catalogo": true
+  },
+  {
+   "clues": "NTIMB002634",
+   "nombre": "HOSPITAL BASICO COMUNITARIO DE TECUALA",
+   "municipio": "TECUALA",
+   "entidad": "NAYARIT",
+   "en_catalogo": true
+  },
+  {
+   "clues": "NTIMB002745",
+   "nombre": "HOSPITAL COMUNITARIO TUXPAN",
+   "municipio": "TUXPAN",
+   "entidad": "NAYARIT",
+   "en_catalogo": true
+  },
+  {
+   "clues": "OCIMB001313",
+   "nombre": "HE DE LA NIÑEZ OAXAQUEÑA",
+   "municipio": "SAN BARTOLO COYOTEPEC",
+   "entidad": "OAXACA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "OCIMB006826",
+   "nombre": "HOSPITAL REGIONAL DE ALTA ESPECIALIDAD DE OAXACA",
+   "municipio": "SAN BARTOLO COYOTEPEC",
+   "entidad": "HRAE",
+   "en_catalogo": true
+  },
+  {
+   "clues": "OCIMB009660",
+   "nombre": "HOSPITAL GENERAL DE SAN JUAN BAUTISTA TUXTEPEC",
+   "municipio": "SAN JUAN BAUTISTA TUXTEPEC",
+   "entidad": "OAXACA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "PLIMB000351",
+   "nombre": "HOSPITAL COMUNITARIO DE AYOTOXCO",
+   "municipio": "AYOTOXCO DE GUERRERO",
+   "entidad": "PUEBLA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "PLIMB000626",
+   "nombre": "HOSPITAL GENERAL CIUDAD SERDÁN",
+   "municipio": "CHALCHICOMULA DE SESMA",
+   "entidad": "PUEBLA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "PLIMB001121",
+   "nombre": "HOSPITAL COMUNITARIO HUEHUETLA",
+   "municipio": "HUEHUETLA",
+   "entidad": "PUEBLA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "PLIMB001285",
+   "nombre": "HOSPITAL COMUNITARIO  IXTACAMAXTITLAN",
+   "municipio": "IXTACAMAXTITLAN",
+   "entidad": "PUEBLA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "PLIMB004732",
+   "nombre": "HOSPITAL INTEGRAL ZACAPOAXTLA",
+   "municipio": "ZACAPOAXTLA",
+   "entidad": "PUEBLA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "PLIMB004925",
+   "nombre": "HOSPITAL GENERAL DE TEZIUTLÁN",
+   "municipio": "TEZIUTLAN",
+   "entidad": "PUEBLA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "PLIMB005070",
+   "nombre": "HOSPITAL GENERAL TLATLAUQUITEPEC",
+   "municipio": "TLATLAUQUITEPEC",
+   "entidad": "PUEBLA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "PLIMB006016",
+   "nombre": "HOSPITAL GENERAL DE TEPEACA",
+   "municipio": "TEPEACA",
+   "entidad": "PUEBLA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "PLIMB007170",
+   "nombre": "HOSPITAL GENERAL TECAMACHALCO",
+   "municipio": "TECAMACHALCO",
+   "entidad": "PUEBLA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "SRIMB000050",
+   "nombre": "HOSPITAL COMUNITARIO ALAMOS",
+   "municipio": "ALAMOS",
+   "entidad": "SONORA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "SRIMB000914",
+   "nombre": "HOSPITAL INFANTIL DEL ESTADO DE SONORA",
+   "municipio": "HERMOSILLO",
+   "entidad": "SONORA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "SRIMB001561",
+   "nombre": "HOSPITAL GENERAL NOGALES",
+   "municipio": "NOGALES",
+   "entidad": "SONORA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "SRIMB001964",
+   "nombre": "HOSPITAL COMUNITARIO URES",
+   "municipio": "URES",
+   "entidad": "SONORA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "SRIMB002174",
+   "nombre": "HOSPITAL GENERAL DE CABORCA",
+   "municipio": "CABORCA",
+   "entidad": "SONORA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "SRIMB002191",
+   "nombre": "HOSPITAL COMUNITARIO DE MAGDALENA",
+   "municipio": "MAGDALENA",
+   "entidad": "SONORA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "SRIMB002355",
+   "nombre": "HOSPITAL INTEGRAL PUERTO PEÑASCO",
+   "municipio": "PUERTO PEÑASCO",
+   "entidad": "SONORA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "SRIMB002594",
+   "nombre": "HOSPITAL GENERAL DEL BAJO RIO MAYO",
+   "municipio": "HUATABAMPO",
+   "entidad": "SONORA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "SRIMB002891",
+   "nombre": "HOSPITAL INTEGRAL DE LA MUJER DEL ESTADO DE SONORA",
+   "municipio": "HERMOSILLO",
+   "entidad": "SONORA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "SRSSA002191",
+   "nombre": "Nombre no disponible",
+   "municipio": "",
+   "entidad": "",
+   "en_catalogo": false
+  },
+  {
+   "clues": "TCIMB000803",
+   "nombre": "HOSPITAL REGIONAL DE ALTA ESPECIALIDAD DE LA MUJER",
+   "municipio": "CENTRO",
+   "entidad": "TABASCO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "TCIMB003586",
+   "nombre": "HOSPITAL GENERAL DE TENOSIQUE",
+   "municipio": "TENOSIQUE",
+   "entidad": "TABASCO",
+   "en_catalogo": true
+  },
+  {
+   "clues": "TLIMB000181",
+   "nombre": "HOSPITAL COMUNITARIO EL CARMEN TEQUEXQUITLA",
+   "municipio": "EL CARMEN TEQUEXQUITLA",
+   "entidad": "TLAXCALA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "TLIMB000555",
+   "nombre": "HOSPITAL COMUNITARIO SAN BERNARDINO CONTLA",
+   "municipio": "CONTLA DE JUAN CUAMATZI",
+   "entidad": "TLAXCALA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "TLIMB000975",
+   "nombre": "H.G.R. EMILIO SÁNCHEZ PIEDRAS",
+   "municipio": "TZOMPANTEPEC",
+   "entidad": "TLAXCALA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "TLIMB001050",
+   "nombre": "HOSPITAL COMUNITARIO ZACATELCO",
+   "municipio": "ZACATELCO",
+   "entidad": "TLAXCALA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "TLIMB001395",
+   "nombre": "HOSPITAL GENERAL DE SAN PABLO DEL MONTE",
+   "municipio": "SAN PABLO DEL MONTE",
+   "entidad": "TLAXCALA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "TLIMB001412",
+   "nombre": "HOSPITAL COMUNITARIO TLAXCO",
+   "municipio": "TLAXCO",
+   "entidad": "TLAXCALA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "TLIMB001820",
+   "nombre": "HOSPITAL GENERAL TLAXCALA LIC. ANSELMO CERVANTES HERNANDEZ",
+   "municipio": "APETATITLAN DE ANTONIO CARVAJAL",
+   "entidad": "TLAXCALA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "TLIMB001890",
+   "nombre": "HOSPITAL INFANTIL DE TLAXCALA",
+   "municipio": "APETATITLAN DE ANTONIO CARVAJAL",
+   "entidad": "TLAXCALA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "TLIMB002025",
+   "nombre": "HOSPITAL GENERAL DE CALPULALPAN",
+   "municipio": "CALPULALPAN",
+   "entidad": "TLAXCALA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "TLIMB002095",
+   "nombre": "HOSPITAL DE LA MUJER",
+   "municipio": "APETATITLAN DE ANTONIO CARVAJAL",
+   "entidad": "TLAXCALA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "TLIMB002100",
+   "nombre": "HOSPITAL GENERAL DE NATIVITAS",
+   "municipio": "NATIVITAS",
+   "entidad": "TLAXCALA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "TLIMB002136",
+   "nombre": "HOSPITAL GENERAL DE HUAMANTLA",
+   "municipio": "HUAMANTLA",
+   "entidad": "TLAXCALA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "TLIMB002165",
+   "nombre": "DETECCIÓN Y DIAGNÓSTICO DE CANCER DE MAMA",
+   "municipio": "APETATITLAN DE ANTONIO CARVAJAL",
+   "entidad": "TLAXCALA",
+   "en_catalogo": true
+  },
+  {
+   "clues": "TSIMB002865",
+   "nombre": "HOSPITAL REGIONAL DE ALTA ESPECIALIDAD EN CD VICTORIA BICENTENARIO 2010",
+   "municipio": "VICTORIA",
+   "entidad": "HRAE",
+   "en_catalogo": true
+  },
+  {
+   "clues": "TSIMB003763",
+   "nombre": "HOSPITAL GENERAL CIUDAD MADERO",
+   "municipio": "CIUDAD MADERO",
+   "entidad": "TAMAULIPAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "YNIMB000012",
+   "nombre": "HOSPITAL REGIONAL DE ALTA ESPECIALIDAD DE LA PENÍNSULA DE YUCATÁN",
+   "municipio": "MERIDA",
+   "entidad": "HRAE",
+   "en_catalogo": true
+  },
+  {
+   "clues": "YNIMB000024",
+   "nombre": "HOSPITAL GENERAL DE TEKAX, YUCATÁN",
+   "municipio": "TEKAX",
+   "entidad": "YUCATÁN",
+   "en_catalogo": true
+  },
+  {
+   "clues": "YNIMB000036",
+   "nombre": "HOSPITAL GENERAL DR AGUSTÍN O´HORÁN",
+   "municipio": "MERIDA",
+   "entidad": "YUCATÁN",
+   "en_catalogo": true
+  },
+  {
+   "clues": "ZSIMB000113",
+   "nombre": "HOSPITAL GENERAL FRESNILLO (DR. JOSÉ HARO ÁVILA)",
+   "municipio": "FRESNILLO",
+   "entidad": "ZACATECAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "ZSIMB000492",
+   "nombre": "HOSPITAL COMUNITARIO JALPA (DR CALIXTO MEDINA MEDINA)",
+   "municipio": "JALPA",
+   "entidad": "ZACATECAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "ZSIMB000533",
+   "nombre": "HOSPITAL GENERAL JEREZ",
+   "municipio": "JEREZ",
+   "entidad": "ZACATECAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "ZSIMB000615",
+   "nombre": "HOSPITAL COMUNITARIO JUAN ALDAMA",
+   "municipio": "JUAN ALDAMA",
+   "entidad": "ZACATECAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "ZSIMB000620",
+   "nombre": "HOSPITAL COMUNITARIO JUCHIPILA",
+   "municipio": "JUCHIPILA",
+   "entidad": "ZACATECAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "ZSIMB000813",
+   "nombre": "HOSPITAL COMUNITARIO NOCHISTLÁN DE MEJÍA",
+   "municipio": "NOCHISTLAN DE MEJIA",
+   "entidad": "ZACATECAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "ZSIMB000900",
+   "nombre": "HOSPITAL COMUNITARIO OJOCALIENTE",
+   "municipio": "OJOCALIENTE",
+   "entidad": "ZACATECAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "ZSIMB001233",
+   "nombre": "HOSPITAL COMUNITARIO TABASCO",
+   "municipio": "TABASCO",
+   "entidad": "ZACATECAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "ZSIMB001320",
+   "nombre": "HOSPITAL COMUNITARIO VALPARAÍSO",
+   "municipio": "VALPARAISO",
+   "entidad": "ZACATECAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "ZSIMB001653",
+   "nombre": "HOSPITAL COMUNITARIO TRANCOSO",
+   "municipio": "TRANCOSO",
+   "entidad": "ZACATECAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "ZSIMB001834",
+   "nombre": "HOSPITAL COMUNITARIO VÍCTOR ROSALES",
+   "municipio": "CALERA",
+   "entidad": "ZACATECAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "ZSIMB001846",
+   "nombre": "HOSPITAL COMUNITARIO VILLA DE COS",
+   "municipio": "VILLA DE COS",
+   "entidad": "ZACATECAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "ZSIMB002015",
+   "nombre": "HOSPITAL COMUNITARIO SOMBRERETE",
+   "municipio": "SOMBRERETE",
+   "entidad": "ZACATECAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "ZSIMB002126",
+   "nombre": "HOSPITAL DE LA MUJER",
+   "municipio": "GUADALUPE",
+   "entidad": "ZACATECAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "ZSIMB002213",
+   "nombre": "HOSPITAL DE ESPECIALIDADES DE SALUD MENTAL",
+   "municipio": "CALERA",
+   "entidad": "ZACATECAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "ZSIMB002225",
+   "nombre": "UNEME DE ONCOLOGIA GUADALUPE",
+   "municipio": "GUADALUPE",
+   "entidad": "ZACATECAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "ZSIMB002295",
+   "nombre": "HOSPITAL GENERAL LORETO",
+   "municipio": "LORETO",
+   "entidad": "ZACATECAS",
+   "en_catalogo": true
+  },
+  {
+   "clues": "ZSIMB002481",
+   "nombre": "HOSPITAL GENERAL ZACATECAS LUZ GONZÁLEZ COSIO",
+   "municipio": "ZACATECAS",
+   "entidad": "ZACATECAS",
+   "en_catalogo": true
+  }
+ ],
+ "reglas": [
+  {
+   "id": "MOC-80",
+   "modulo": 0,
+   "variable": "CVE_MATRICULA",
+   "descripcion": "Obligatoria, alfanumérica y máximo 12 caracteres",
+   "tipo": "required_alnum_max",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "sospechosa",
+   "salud_motivo": "Reprueba el 100% de 583,583 evaluaciones en 193 unidades. Un incumplimiento universal indica defecto de regla o de mapeo antes que un problema de captura. Se excluye del score hasta su validación."
+  },
+  {
+   "id": "MOC-81",
+   "modulo": 0,
+   "variable": "DES_SERVICIO",
+   "descripcion": "Obligatoria, texto alfanumérico y máximo 250 caracteres",
+   "tipo": "required_text_max",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "sospechosa",
+   "salud_motivo": "Reprueba el 100% de 583,583 evaluaciones en 193 unidades. Un incumplimiento universal indica defecto de regla o de mapeo antes que un problema de captura. Se excluye del score hasta su validación."
+  },
+  {
+   "id": "MOC-82",
+   "modulo": 0,
+   "variable": "DES_OCASION_SERVICIO_DIAG_PRINCIPAL",
+   "descripcion": "Obligatoria cuando INI_ATENCION está informado; máximo 100 caracteres",
+   "tipo": "conditional_text_max",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "sin_evaluar",
+   "salud_motivo": "La regla no produjo ninguna evaluación: todos los registros resultaron NO APLICA. Revise la condición o el mapeo de columnas."
+  },
+  {
+   "id": "MOC-83",
+   "modulo": 0,
+   "variable": "HORA_CITA",
+   "descripcion": "Obligatoria; hora válida en formato de 24 horas",
+   "tipo": "required_time",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "sospechosa",
+   "salud_motivo": "Reprueba el 100% de 583,583 evaluaciones en 193 unidades. Un incumplimiento universal indica defecto de regla o de mapeo antes que un problema de captura. Se excluye del score hasta su validación."
+  },
+  {
+   "id": "MOC-84",
+   "modulo": 0,
+   "variable": "INI_ATENCION",
+   "descripcion": "Obligatoria; hora válida en formato de 24 horas",
+   "tipo": "required_time",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "sospechosa",
+   "salud_motivo": "Reprueba el 100% de 583,583 evaluaciones en 193 unidades. Un incumplimiento universal indica defecto de regla o de mapeo antes que un problema de captura. Se excluye del score hasta su validación."
+  },
+  {
+   "id": "MOC-85",
+   "modulo": 0,
+   "variable": "FIN_ATENCION",
+   "descripcion": "Obligatoria; hora válida en formato de 24 horas",
+   "tipo": "required_time",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "sospechosa",
+   "salud_motivo": "Reprueba el 100% de 583,583 evaluaciones en 193 unidades. Un incumplimiento universal indica defecto de regla o de mapeo antes que un problema de captura. Se excluye del score hasta su validación."
+  },
+  {
+   "id": "MOC-86",
+   "modulo": 0,
+   "variable": "FIN_ATENCION",
+   "descripcion": "Hora de fin igual o posterior a la de inicio",
+   "tipo": "time_order",
+   "dimension": "consistency",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "sin_evaluar",
+   "salud_motivo": "La regla no produjo ninguna evaluación: todos los registros resultaron NO APLICA. Revise la condición o el mapeo de columnas."
+  },
+  {
+   "id": "MOC-01",
+   "modulo": 0,
+   "variable": "CLUES",
+   "descripcion": "No nula, 11 caracteres e IMB en posiciones 3-5",
+   "tipo": "clues",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "MOC-03",
+   "modulo": 0,
+   "variable": "FEC_NACIMIENTO",
+   "descripcion": "No puede ser nula y debe ser fecha válida",
+   "tipo": "required_date",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "MOC-04",
+   "modulo": 0,
+   "variable": "FEC_NACIMIENTO",
+   "descripcion": "Debe coincidir con YYMMDD de CVE_CURP",
+   "tipo": "birth_curp",
+   "dimension": "consistency",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "MOC-05",
+   "modulo": 0,
+   "variable": "CVE_CURP",
+   "descripcion": "No nula y estructura básica de CURP válida",
+   "tipo": "curp",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "MOC-06",
+   "modulo": 0,
+   "variable": "PACIENTE_SEXO",
+   "descripcion": "No nulo y debe coincidir con sexo de CURP",
+   "tipo": "sex_curp",
+   "dimension": "consistency",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "MOC-07",
+   "modulo": 0,
+   "variable": "PESO",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "MOC-08",
+   "modulo": 0,
+   "variable": "TALLA",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "MOC-09",
+   "modulo": 0,
+   "variable": "PRESION_SISTOLICA",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "MOC-10",
+   "modulo": 0,
+   "variable": "PRESION_DIASISTOLICA",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "MOC-11",
+   "modulo": 0,
+   "variable": "FRECUENCIA_CARDIACA",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "MOC-12",
+   "modulo": 0,
+   "variable": "FRECUENCIA_RESPIRATORIA",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "MOC-13",
+   "modulo": 0,
+   "variable": "TEMPERATURA",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "MOC-14",
+   "modulo": 0,
+   "variable": "10_PRINCIPAL",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "MOC-INT-01",
+   "modulo": 0,
+   "variable": "CLUES",
+   "descripcion": "La CLUES debe existir en el catálogo oficial de unidades",
+   "tipo": "clues_catalogo",
+   "dimension": "integrity",
+   "informativa": false,
+   "origen": "v9.0",
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
+  },
+  {
+   "id": "MOC-UNQ-01",
+   "modulo": 0,
+   "variable": "CLAVE_REGISTRO",
+   "descripcion": "La clave del registro no debe repetirse dentro del módulo",
+   "tipo": "clave_unica",
+   "dimension": "uniqueness",
+   "informativa": false,
+   "origen": "v9.0",
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
+  },
+  {
+   "id": "MOC-TMP-01",
+   "modulo": 0,
+   "variable": "FECHA_ATENCION",
+   "descripcion": "La fecha del evento debe ser plausible y no posterior al corte",
+   "tipo": "fecha_en_ventana",
+   "dimension": "timeliness",
+   "informativa": false,
+   "origen": "v9.0",
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
+  },
+  {
+   "id": "URG-01",
+   "modulo": 1,
+   "variable": "CVE_REGISTRO_URG",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "URG-02",
+   "modulo": 1,
+   "variable": "CLUES",
+   "descripcion": "No nula, 11 caracteres e IMB en posiciones 3-5",
+   "tipo": "clues",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "URG-03",
+   "modulo": 1,
+   "variable": "FECHA_HORA_INICIO_TRIAGE",
+   "descripcion": "No puede ser nula y debe ser fecha/hora válida",
+   "tipo": "required_date",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "URG-04",
+   "modulo": 1,
+   "variable": "FECHA_HORA_TERMINO_TRIAGE",
+   "descripcion": "No puede ser nula y debe ser fecha/hora válida",
+   "tipo": "required_date",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "URG-05",
+   "modulo": 1,
+   "variable": "FECHA_HORA_INGRESO",
+   "descripcion": "No puede ser nula y debe ser fecha/hora válida",
+   "tipo": "required_date",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "URG-06",
+   "modulo": 1,
+   "variable": "DX_INGRESO",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "URG-07",
+   "modulo": 1,
+   "variable": "FECHA_HORA_EGRESO",
+   "descripcion": "No puede ser nula y debe ser fecha/hora válida",
+   "tipo": "required_date",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "URG-08",
+   "modulo": 1,
+   "variable": "DX_PRIN_EGRESO",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "URG-INT-01",
+   "modulo": 1,
+   "variable": "CLUES",
+   "descripcion": "La CLUES debe existir en el catálogo oficial de unidades",
+   "tipo": "clues_catalogo",
+   "dimension": "integrity",
+   "informativa": false,
+   "origen": "v9.0",
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
+  },
+  {
+   "id": "URG-UNQ-01",
+   "modulo": 1,
+   "variable": "CLAVE_REGISTRO",
+   "descripcion": "La clave del registro no debe repetirse dentro del módulo",
+   "tipo": "clave_unica",
+   "dimension": "uniqueness",
+   "informativa": false,
+   "origen": "v9.0",
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
+  },
+  {
+   "id": "URG-TMP-01",
+   "modulo": 1,
+   "variable": "FECHA_HORA_INGRESO",
+   "descripcion": "La fecha del evento debe ser plausible y no posterior al corte",
+   "tipo": "fecha_en_ventana",
+   "dimension": "timeliness",
+   "informativa": false,
+   "origen": "v9.0",
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
+  },
+  {
+   "id": "EGR-01",
+   "modulo": 2,
+   "variable": "CVE_REGISTRO_HOS",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "EGR-02",
+   "modulo": 2,
+   "variable": "CVE_REGISTRO_URG",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "EGR-03",
+   "modulo": 2,
+   "variable": "CLUES",
+   "descripcion": "No nula, 11 caracteres e IMB en posiciones 3-5",
+   "tipo": "clues",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "EGR-04",
+   "modulo": 2,
+   "variable": "FECHA_HORA_INGRESO",
+   "descripcion": "No puede ser nula y debe ser fecha/hora válida",
+   "tipo": "required_date",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "EGR-05",
+   "modulo": 2,
+   "variable": "PROCEDENCIA",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "EGR-06",
+   "modulo": 2,
+   "variable": "DESC_ESP_INGRESO",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "EGR-07",
+   "modulo": 2,
+   "variable": "DX_INGRESO",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "EGR-08",
+   "modulo": 2,
+   "variable": "FECHA_HORA_EGRESO",
+   "descripcion": "No puede ser nula y debe ser fecha/hora válida",
+   "tipo": "required_date",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "EGR-09",
+   "modulo": 2,
+   "variable": "DX_PRIN_EGRESO",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "EGR-10",
+   "modulo": 2,
+   "variable": "PAC_FECHANAC",
+   "descripcion": "No puede ser nula y debe ser fecha válida",
+   "tipo": "required_date",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "EGR-11",
+   "modulo": 2,
+   "variable": "PAC_FECHANAC",
+   "descripcion": "Debe coincidir con YYMMDD de PAC_CURP",
+   "tipo": "birth_curp",
+   "dimension": "consistency",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "EGR-12",
+   "modulo": 2,
+   "variable": "PAC_SEXO",
+   "descripcion": "No nulo y debe coincidir con sexo de PAC_CURP",
+   "tipo": "sex_curp",
+   "dimension": "consistency",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "EGR-13",
+   "modulo": 2,
+   "variable": "PAC_EDAD_ANO",
+   "descripcion": "No puede ser nulo y debe ser numérico",
+   "tipo": "required_number",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "EGR-14",
+   "modulo": 2,
+   "variable": "PAC_EDAD_ANO",
+   "descripcion": "Debe coincidir con edad derivada de PAC_CURP al ingreso",
+   "tipo": "age_curp",
+   "dimension": "consistency",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "EGR-15",
+   "modulo": 2,
+   "variable": "PAC_EDAD_SEMANA",
+   "descripcion": "No puede ser nulo y debe ser numérico",
+   "tipo": "required_number",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "EGR-16",
+   "modulo": 2,
+   "variable": "PAC_EDAD_SEMANA",
+   "descripcion": "Debe ser consistente con PAC_EDAD_ANO",
+   "tipo": "weeks_age",
+   "dimension": "consistency",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "EGR-17",
+   "modulo": 2,
+   "variable": "PAC_CURP",
+   "descripcion": "No nula y estructura básica de CURP válida",
+   "tipo": "curp",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "EGR-INT-01",
+   "modulo": 2,
+   "variable": "CLUES",
+   "descripcion": "La CLUES debe existir en el catálogo oficial de unidades",
+   "tipo": "clues_catalogo",
+   "dimension": "integrity",
+   "informativa": false,
+   "origen": "v9.0",
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
+  },
+  {
+   "id": "EGR-UNQ-01",
+   "modulo": 2,
+   "variable": "CLAVE_REGISTRO",
+   "descripcion": "La clave del registro no debe repetirse dentro del módulo",
+   "tipo": "clave_unica",
+   "dimension": "uniqueness",
+   "informativa": false,
+   "origen": "v9.0",
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
+  },
+  {
+   "id": "EGR-TMP-01",
+   "modulo": 2,
+   "variable": "FECHA_HORA_EGRESO",
+   "descripcion": "La fecha del evento debe ser plausible y no posterior al corte",
+   "tipo": "fecha_en_ventana",
+   "dimension": "timeliness",
+   "informativa": false,
+   "origen": "v9.0",
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
+  },
+  {
+   "id": "CIR-01",
+   "modulo": 3,
+   "variable": "CVE_REGISTRO_CIR",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-02",
+   "modulo": 3,
+   "variable": "CVE_REGISTRO_URG",
+   "descripcion": "Nulo permitido; si existe se acepta como identificador",
+   "tipo": "optional",
+   "dimension": "validity",
+   "informativa": true,
+   "origen": "v8.4",
+   "salud": "informativa",
+   "salud_motivo": "La regla sólo puede devolver CUMPLE o NO APLICA, así que no detecta incumplimientos. Se excluye del score."
+  },
+  {
+   "id": "CIR-03",
+   "modulo": 3,
+   "variable": "CVE_REGISTRO_HOS",
+   "descripcion": "Nulo permitido; si existe se acepta como identificador",
+   "tipo": "optional",
+   "dimension": "validity",
+   "informativa": true,
+   "origen": "v8.4",
+   "salud": "informativa",
+   "salud_motivo": "La regla sólo puede devolver CUMPLE o NO APLICA, así que no detecta incumplimientos. Se excluye del score."
+  },
+  {
+   "id": "CIR-04",
+   "modulo": 3,
+   "variable": "CLUES",
+   "descripcion": "No nula, 11 caracteres e IMB en posiciones 3-5",
+   "tipo": "clues",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-05",
+   "modulo": 3,
+   "variable": "Fecha de nacimiento",
+   "descripcion": "No nula y fecha válida",
+   "tipo": "required_date",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-06",
+   "modulo": 3,
+   "variable": "Fecha de nacimiento",
+   "descripcion": "Debe coincidir con YYMMDD de CURP",
+   "tipo": "birth_curp",
+   "dimension": "consistency",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-07",
+   "modulo": 3,
+   "variable": "PAC_EDAD_ANO",
+   "descripcion": "No puede ser nulo y debe ser numérico",
+   "tipo": "required_number",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-08",
+   "modulo": 3,
+   "variable": "PAC_EDAD_SEMANA",
+   "descripcion": "No puede ser nulo y debe ser numérico",
+   "tipo": "required_number",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-09",
+   "modulo": 3,
+   "variable": "PAC_EDAD_ANO",
+   "descripcion": "Debe ser consistente con PAC_EDAD_SEMANA",
+   "tipo": "age_weeks",
+   "dimension": "consistency",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-10",
+   "modulo": 3,
+   "variable": "CURP",
+   "descripcion": "No nula y estructura básica de CURP válida",
+   "tipo": "curp",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-11",
+   "modulo": 3,
+   "variable": "Sexo",
+   "descripcion": "No nulo y debe coincidir con sexo de CURP",
+   "tipo": "sex_curp",
+   "dimension": "consistency",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-12",
+   "modulo": 3,
+   "variable": "Fecha solicitud",
+   "descripcion": "No nula y fecha válida",
+   "tipo": "required_date",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-13",
+   "modulo": 3,
+   "variable": "CIE10 - Diagnóstico principal de la solicitud",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-14",
+   "modulo": 3,
+   "variable": "Procedimiento principal de la solicitud",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-15",
+   "modulo": 3,
+   "variable": "Fecha de programación",
+   "descripcion": "Nulo permitido; si existe debe ser fecha válida",
+   "tipo": "optional_date",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-16",
+   "modulo": 3,
+   "variable": "Fecha de programación",
+   "descripcion": "Si existe no puede ser anterior a Fecha solicitud",
+   "tipo": "date_gte",
+   "dimension": "consistency",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-17",
+   "modulo": 3,
+   "variable": "Estatus de la solicitud",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-18",
+   "modulo": 3,
+   "variable": "Hora de entrada a sala",
+   "descripcion": "Obligatoria y válida cuando Estatus=Realizada",
+   "tipo": "required_if_realizada",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-19",
+   "modulo": 3,
+   "variable": "Hora de inicio de cirugía",
+   "descripcion": "Obligatoria y válida cuando Estatus=Realizada",
+   "tipo": "required_if_realizada",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-20",
+   "modulo": 3,
+   "variable": "Hora de término de cirugía",
+   "descripcion": "Obligatoria y válida cuando Estatus=Realizada",
+   "tipo": "required_if_realizada",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-21",
+   "modulo": 3,
+   "variable": "Hora de salida de sala",
+   "descripcion": "Obligatoria y válida cuando Estatus=Realizada",
+   "tipo": "required_if_realizada",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-22",
+   "modulo": 3,
+   "variable": "Fecha de realización",
+   "descripcion": "Obligatoria y válida cuando Estatus=Realizada",
+   "tipo": "required_if_realizada",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "CIR-23",
+   "modulo": 3,
+   "variable": "Horas de sala",
+   "descripcion": "Entrada <= Inicio <= Término <= Salida",
+   "tipo": "sequence",
+   "dimension": "consistency",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "sospechosa",
+   "salud_motivo": "Reprueba el 100% de 41,866 evaluaciones en 108 unidades. Un incumplimiento universal indica defecto de regla o de mapeo antes que un problema de captura. Se excluye del score hasta su validación."
+  },
+  {
+   "id": "CIR-INT-01",
+   "modulo": 3,
+   "variable": "CLUES",
+   "descripcion": "La CLUES debe existir en el catálogo oficial de unidades",
+   "tipo": "clues_catalogo",
+   "dimension": "integrity",
+   "informativa": false,
+   "origen": "v9.0",
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
+  },
+  {
+   "id": "CIR-UNQ-01",
+   "modulo": 3,
+   "variable": "CLAVE_REGISTRO",
+   "descripcion": "La clave del registro no debe repetirse dentro del módulo",
+   "tipo": "clave_unica",
+   "dimension": "uniqueness",
+   "informativa": false,
+   "origen": "v9.0",
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
+  },
+  {
+   "id": "CIR-TMP-01",
+   "modulo": 3,
+   "variable": "Fecha de realización",
+   "descripcion": "La fecha del evento debe ser plausible y no posterior al corte",
+   "tipo": "fecha_en_ventana",
+   "dimension": "timeliness",
+   "informativa": false,
+   "origen": "v9.0",
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
+  },
+  {
+   "id": "UCI-01",
+   "modulo": 4,
+   "variable": "CVE_REGISTRO_UCI",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "UCI-02",
+   "modulo": 4,
+   "variable": "CVE_REGISTRO_HOS",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "UCI-03",
+   "modulo": 4,
+   "variable": "CLUES",
+   "descripcion": "No nula, 11 caracteres e IMB en posiciones 3-5",
+   "tipo": "clues",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "UCI-04",
+   "modulo": 4,
+   "variable": "FECHA_HORA_INGRESO",
+   "descripcion": "No puede ser nula y debe ser fecha/hora válida",
+   "tipo": "required_date",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "UCI-05",
+   "modulo": 4,
+   "variable": "FECHA_HORA_INGRESO_UCI",
+   "descripcion": "No puede ser nula y debe ser fecha/hora válida",
+   "tipo": "required_date",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "UCI-06",
+   "modulo": 4,
+   "variable": "CVE_ESP_INGRESO",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "UCI-07",
+   "modulo": 4,
+   "variable": "DESC_ESP_INGRESO",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "UCI-08",
+   "modulo": 4,
+   "variable": "DX_INGRESO",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "UCI-09",
+   "modulo": 4,
+   "variable": "DX_PRIN_EGRESO",
+   "descripcion": "No puede ser nulo",
+   "tipo": "required",
+   "dimension": "completeness",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "UCI-10",
+   "modulo": 4,
+   "variable": "FECHA_HORA_EGRESO",
+   "descripcion": "No puede ser nula y debe ser fecha/hora válida",
+   "tipo": "required_date",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "UCI-11",
+   "modulo": 4,
+   "variable": "PAC_SEXO",
+   "descripcion": "No nulo y debe coincidir con sexo de PAC_CURP",
+   "tipo": "sex_curp",
+   "dimension": "consistency",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "UCI-12",
+   "modulo": 4,
+   "variable": "PAC_EDAD_ANO",
+   "descripcion": "No puede ser nulo y debe ser numérico",
+   "tipo": "required_number",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "UCI-13",
+   "modulo": 4,
+   "variable": "PAC_EDAD_ANO",
+   "descripcion": "Debe coincidir con edad derivada de PAC_CURP al ingreso",
+   "tipo": "age_curp",
+   "dimension": "consistency",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "UCI-14",
+   "modulo": 4,
+   "variable": "PAC_CURP",
+   "descripcion": "No nula y estructura básica de CURP válida",
+   "tipo": "curp",
+   "dimension": "validity",
+   "informativa": false,
+   "origen": "v8.4",
+   "salud": "ok",
+   "salud_motivo": ""
+  },
+  {
+   "id": "UCI-INT-01",
+   "modulo": 4,
+   "variable": "CLUES",
+   "descripcion": "La CLUES debe existir en el catálogo oficial de unidades",
+   "tipo": "clues_catalogo",
+   "dimension": "integrity",
+   "informativa": false,
+   "origen": "v9.0",
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
+  },
+  {
+   "id": "UCI-UNQ-01",
+   "modulo": 4,
+   "variable": "CLAVE_REGISTRO",
+   "descripcion": "La clave del registro no debe repetirse dentro del módulo",
+   "tipo": "clave_unica",
+   "dimension": "uniqueness",
+   "informativa": false,
+   "origen": "v9.0",
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
+  },
+  {
+   "id": "UCI-TMP-01",
+   "modulo": 4,
+   "variable": "FECHA_HORA_INGRESO",
+   "descripcion": "La fecha del evento debe ser plausible y no posterior al corte",
+   "tipo": "fecha_en_ventana",
+   "dimension": "timeliness",
+   "informativa": false,
+   "origen": "v9.0",
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
+  }
+ ],
+ "periodos": {
+  "semanal": [
+   "2025-S02",
+   "2025-S07",
+   "2025-S11",
+   "2025-S15",
+   "2025-S20",
+   "2025-S24",
+   "2025-S28",
+   "2025-S33",
+   "2025-S37",
+   "2025-S41",
+   "2025-S46",
+   "2025-S47",
+   "2025-S48",
+   "2025-S49",
+   "2025-S50",
+   "2025-S51",
+   "2025-S52",
+   "2026-S01",
+   "2026-S02",
+   "2026-S03",
+   "2026-S04",
+   "2026-S05",
+   "2026-S06",
+   "2026-S07",
+   "2026-S08",
+   "2026-S09",
+   "2026-S10",
+   "2026-S11",
+   "2026-S12",
+   "2026-S13",
+   "2026-S14",
+   "2026-S15",
+   "2026-S16",
+   "2026-S17",
+   "2026-S18",
+   "2026-S19",
+   "2026-S20",
+   "2026-S21",
+   "2026-S22",
+   "2026-S23",
+   "2026-S24",
+   "2026-S25",
+   "2026-S26",
+   "2026-S27",
+   "2026-S28",
+   "2026-S29",
+   "2026-S30",
+   "2026-S31",
+   "2026-S32",
+   "2026-S33",
+   "2026-S34",
+   "2026-S35",
+   "2026-S36",
+   "2026-S37",
+   "2026-S38",
+   "2026-S39",
+   "2026-S40",
+   "2026-S41",
+   "2026-S42",
+   "2026-S43",
+   "2026-S44",
+   "2026-S45",
+   "2026-S46",
+   "2026-S49",
+   "2026-S50"
+  ],
+  "mensual": [
+   "2025-01",
+   "2025-02",
+   "2025-03",
+   "2025-04",
+   "2025-05",
+   "2025-06",
+   "2025-07",
+   "2025-08",
+   "2025-09",
+   "2025-10",
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11",
+   "2026-12"
+  ],
+  "corte": "2026-11-18",
+  "semana_corte": "2026-S47",
+  "mes_corte": "2026-11",
+  "posteriores_al_corte": {
+   "semanal": [
+    "2026-S49",
+    "2026-S50"
+   ],
+   "mensual": [
+    "2026-12"
+   ]
+  }
+ },
+ "cobertura": {
+  "registros_totales": {
+   "Cirugías": 63715,
+   "MOCE": 583584,
+   "Urgencias": 578108,
+   "Egresos UCI": 5063,
+   "Egresos": 123643
+  },
+  "registros_sin_fecha": {
+   "Cirugías": 21849,
+   "MOCE": 1,
+   "Urgencias": 0,
+   "Egresos UCI": 0,
+   "Egresos": 7750
+  },
+  "campo_fecha": {
+   "MOCE": "FECHA_ATENCION",
+   "Cirugías": "Fecha de realización",
+   "Urgencias": "FECHA_HORA_INGRESO",
+   "Egresos UCI": "FECHA_HORA_INGRESO",
+   "Egresos": "FECHA_HORA_EGRESO"
+  },
+  "nota": "Los registros sin fecha clínica válida no forman parte de ninguna serie temporal. En Cirugías son 21,849 de 63,715 (34.3%), porque la fecha de agrupación es la de realización y las solicitudes no realizadas no la tienen."
+ },
+ "salud_resumen": {
+  "ok": 72,
+  "informativa": 2,
+  "sospechosa": 6,
+  "sin_datos": 15,
+  "sin_evaluar": 2
+ },
+ "advertencias": [
+  "Se corrigió el doble conteo heredado de los identificadores de regla repetidos en v8.4: MOC-82 (2,619 filas), MOC-86 (2,619 filas). Los conteos se dividieron entre dos.",
+  "Se corrigió el doble conteo heredado de los identificadores de regla repetidos en v8.4: MOC-82 (814 filas), MOC-86 (814 filas). Los conteos se dividieron entre dos.",
+  "15 reglas nuevas de integridad, unicidad y oportunidad están declaradas pero sin datos: requieren reprocesar las fuentes.",
+  "Reglas excluidas del score por incumplimiento universal, señal de defecto de regla o de mapeo: Cirugías/CIR-23, MOCE/MOC-80, MOCE/MOC-81, MOCE/MOC-83, MOCE/MOC-84, MOCE/MOC-85.",
+  "Reglas sin una sola evaluación (todo NO APLICA): MOCE/MOC-82, MOCE/MOC-86.",
+  "Hay periodos posteriores a la fecha de corte 2026-11-18: 2026-S49, 2026-S50, 2026-12. Provienen de fechas clínicas en el futuro y quedan fuera del rango inicial del tablero."
+ ]
+}

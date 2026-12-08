@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EDS · Calidad de datos institucionales</title>
+    <meta
+      name="description"
+      content="Monitoreo de calidad de datos de los módulos clínicos del Expediente Digital en Salud: score por dimensiones, evolución, reglas y unidades médicas."
+    />
+    <link rel="stylesheet" href="css/tokens.css?v=9.0.0" />
+    <link rel="stylesheet" href="css/base.css?v=9.0.0" />
+    <link rel="stylesheet" href="css/componentes.css?v=9.0.0" />
+    <link rel="icon" href="assets/logoimssbienestar.png" />
+    <!--
+      Chart.js se sirve desde el propio repositorio (js/vendor/chart.umd.js,
+      versión 4.4.7, licencia MIT incluida). El tablero anterior lo cargaba
+      desde un CDN público: eso obliga a tener salida a internet en cada equipo
+      que consulte el tablero y deja la ejecución de código en el navegador a
+      merced de un tercero. Alojarlo permite operar en intranet y fija la
+      versión de forma verificable.
+    -->
+    <script src="js/vendor/chart.umd.js?v=4.4.7" defer></script>
+    <script type="module" src="js/main.js?v=9.0.0"></script>
+  </head>
+  <body>
+    <a class="salto" href="#vista-actual">Saltar al contenido</a>
+
+    <header class="encabezado">
+      <div class="encabezado-interior">
+        <div class="marca">
+          <img src="assets/logoimssbienestar.png" alt="IMSS-BIENESTAR" width="140" />
+          <div>
+            <span class="sobretitulo">IMSS-BIENESTAR · Expediente Digital</span>
+            <h1>Calidad de datos institucionales</h1>
+            <p id="cobertura" class="marca-nota"></p>
+          </div>
+        </div>
+        <div class="encabezado-acciones">
+          <dl class="meta-corte">
+            <div>
+              <dt>Fecha de corte</dt>
+              <dd id="corte">—</dd>
+            </div>
+            <div>
+              <dt>Publicado</dt>
+              <dd id="actualizado">—</dd>
+            </div>
+            <div>
+              <dt>Origen</dt>
+              <dd id="origen-datos">—</dd>
+            </div>
+          </dl>
+          <button
+            type="button"
+            id="conmutador-tema"
+            class="boton-icono"
+            aria-label="Cambiar tema"
+          >
+            ☾
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="cargando" class="cargando" role="status" aria-live="polite">
+      Cargando catálogo y cubo de calidad…
+    </div>
+
+    <main id="aplicacion" hidden>
+      <section class="barra-filtros" aria-label="Filtros del tablero">
+        <div id="filtros"></div>
+        <p id="resumen-filtros" class="resumen-filtros" aria-live="polite"></p>
+      </section>
+
+      <nav id="navegacion" aria-label="Vistas del tablero"></nav>
+
+      <section
+        id="vista-actual"
+        role="tabpanel"
+        tabindex="0"
+        aria-live="polite"
+        class="vista"
+      ></section>
+
+      <footer class="pie-nota">
+        <p>
+          Versión pública: sólo agregados. Los registros individuales, con valor
+          observado, archivo de origen, fila y motivo, permanecen en el Parquet
+          privado y se consultan con el visor local en el equipo autorizado.
+        </p>
+        <p>
+          Las evaluaciones incumplidas pueden superar el número de registros
+          afectados, porque un registro puede incumplir varias reglas. Los
+          registros sin fecha clínica válida forman parte del universo evaluado
+          pero no de las series temporales.
+        </p>
+      </footer>
+    </main>
+
+    <footer class="pie-institucional">
+      <strong
+        >Coordinación de Planeación Estratégica · División de Sistemas de
+        Información en Salud</strong
+      >
+      <p>IMSS-Bienestar · Expediente Digital en Salud</p>
+      <p>
+        Créditos:
+        <a
+          href="https://github.com/DanielJimenezA"
+          target="_blank"
+          rel="noopener noreferrer"
+          >DanielJimenezA · GitHub</a
+        >
+      </p>
+    </footer>
+
+    <div id="ayuda-flotante" class="ayuda-flotante" role="tooltip" hidden></div>
+
+    <noscript>
+      <p class="cargando error">
+        Este tablero necesita JavaScript para consultar el cubo de calidad en el
+        navegador. El Excel consolidado que genera el motor contiene los mismos
+        resúmenes sin requerir navegador.
+      </p>
+    </noscript>
+  </body>
+</html>

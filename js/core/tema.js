@@ -64,6 +64,29 @@ export const SECUENCIAL_VINO = {
   ],
 };
 
+/**
+ * Rampa térmica semántica: rojo en el extremo malo, verde en el bueno.
+ *
+ * Es la excepción admitida a «magnitud con un solo matiz»: aquí la escala no
+ * es neutra, va de peor a mejor, y el salto de matiz es justamente la
+ * información. Se construye con los tres matices institucionales —vino 12°,
+ * dorado 83° y verde 176°— en versión pastel, y siempre se acompaña de su
+ * leyenda de escala y del valor escrito, porque la separación de luminosidad
+ * entre los extremos (ΔL 0.11) no basta por sí sola bajo protanopía.
+ *
+ * Contraste de texto: 5.61:1 en el peor paso del modo claro.
+ */
+export const TERMICA = {
+  claro: [
+    '#e78290', '#ee8c8a', '#f39786', '#f7a284', '#fcb483', '#fdc789', '#fbda94',
+    '#e5de98', '#cee1a2', '#b9e2b0', '#a8e0b6', '#98ddbd', '#89dac5',
+  ],
+  oscuro: [
+    '#942f44', '#99383c', '#9e4335', '#a14d2f', '#a35c24', '#a16b22', '#9d7b2a',
+    '#877f30', '#6f813e', '#57814e', '#448056', '#2d7e5e', '#0a7a67',
+  ],
+};
+
 /** Rampa verde: ALMENDRA → 627C. */
 export const SECUENCIAL = {
   claro: [
@@ -174,10 +197,20 @@ export function colorModulo() {
  * @param {'verde'|'vino'} tono verde para cumplimiento, vino para incumplimiento
  */
 export function colorSecuencial(valor, maximo, tono = 'verde') {
-  const rampa = (tono === 'vino' ? SECUENCIAL_VINO : SECUENCIAL)[modoActual()];
+  const rampas = { verde: SECUENCIAL, vino: SECUENCIAL_VINO, termica: TERMICA };
+  const rampa = (rampas[tono] || SECUENCIAL)[modoActual()];
   if (valor === null || !Number.isFinite(valor) || !maximo) return rampa[0];
   const posicion = Math.min(1, Math.max(0, valor / maximo));
   return rampa[Math.round(posicion * (rampa.length - 1))];
+}
+
+/**
+ * Color térmico de un valor de 0 a 100, donde 100 es lo deseable.
+ * Para una escala invertida —incumplimiento, tasa de error— pase el
+ * complemento: colorTermico(100 - tasa, 100).
+ */
+export function colorTermico(valor, maximo = 100) {
+  return colorSecuencial(valor, maximo, 'termica');
 }
 
 /**

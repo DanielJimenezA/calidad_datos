@@ -9,7 +9,7 @@
 
 import { el, etiquetaPeriodo, fmt, pct, pp } from '../core/formato.js';
 import { calcularScore } from '../core/calidad.js';
-import { colorModulo } from '../core/tema.js';
+import { colorModulo, colorTermico } from '../core/tema.js';
 import { barrasRanking, lineaTemporal, sparkline, alPintar } from '../charts/graficos.js';
 import {
   leyendaEscala,
@@ -94,9 +94,16 @@ export function render(contenedor, datos) {
   });
   filas.sort((a, b) => (a.cumplimiento ?? 101) - (b.cumplimiento ?? 101));
 
-  // --- Ranking ------------------------------------------------------------
-  const ranking = el('div', { class: 'grafica' }, [el('canvas', { id: 'g-mod-ranking' })]);
-  contenedor.append(
+  // --- Ranking y evolución, lado a lado -----------------------------------
+  // El nivel y su trayectoria se leen juntos: la barra dice dónde está cada
+  // módulo hoy y la serie de al lado dice si llegó ahí subiendo o bajando.
+  const filaPaneles = el('div', { class: 'fila-paneles' });
+  contenedor.append(filaPaneles);
+
+  const ranking = el('div', { class: 'grafica grafica-ranking' }, [
+    el('canvas', { id: 'g-mod-ranking' }),
+  ]);
+  filaPaneles.append(
     panel(
       'Ranking de calidad por módulo',
       'Porcentaje de evaluaciones que cumplen, considerando sólo reglas sanas. ' +
@@ -110,12 +117,15 @@ export function render(contenedor, datos) {
       filas.map((fila) => ({
         etiqueta: fila.modulo,
         valor: fila.cumplimiento,
-        color: colorModulo(cubo.modulos, fila.modulo),
+        color: colorTermico(fila.cumplimiento ?? 0),
         detalle: `${pct(fila.cumplimiento)} · ${fmt(fila.noCumple)} de ${fmt(
           fila.evaluables
         )} evaluaciones no cumplen`,
       })),
-      { onClick: (fila) => datos.onFiltro({ modulo: fila.etiqueta }) }
+      {
+        grosorMaximo: 44,
+        onClick: (barra) => datos.onFiltro({ modulo: barra.etiqueta }),
+      }
     );
   });
 
@@ -157,11 +167,19 @@ export function render(contenedor, datos) {
           valor: valorCelda,
           etiquetaValor: (valor) => `${valor.toFixed(1)} %`,
           maximo,
-          tono: 'vino',
+          tono: 'termica',
+          // La celda muestra incumplimiento: se colorea por su complemento
+          // para que el rojo siga marcando lo peor.
+          valorColor: (valor) => maximo - valor,
           onClick: (fila, columna) =>
             datos.onFiltro({ modulo: fila.modulo, dimension: columna.id }),
         }),
-        leyendaEscala('0 %', `${maximo.toFixed(1)} %`, 'Incumplimiento', 'vino'),
+        leyendaEscala(
+              `${maximo.toFixed(1)} % de incumplimiento`,
+              'sin incumplimiento',
+              'Severidad',
+              'termica'
+            ),
         el('p', {
           class: 'nota',
           text: dimensionesSinDatos.length
@@ -187,25 +205,36 @@ export function render(contenedor, datos) {
   const utiles = filas.filter((fila) => fila.serie.some((valor) => valor !== null));
   if (utiles.length && periodos.length >= 2) {
     const etiquetas = periodos.map(etiquetaPeriodo);
+    // Las filas vienen ordenadas de menor a mayor cumplimiento, así que la
+    // primera es la que más atención necesita: va en grande y a ancho completo,
+    // con su eje de periodos visible. Las demás quedan abajo como contexto, a
+    // la misma escala, para comparar nivel y pendiente de un vistazo.
     const rejilla = el(
       'div',
       { class: 'series-pequenas' },
-      utiles.map((fila) =>
-        el('figure', { class: 'serie-pequena' }, [
-          el('figcaption', {}, [
-            el('strong', { text: fila.modulo }),
-            el('span', {
-              class: 'serie-pequena-valor',
-              text: pct(fila.cumplimiento, 1),
-            }),
-          ]),
-          el('div', { class: 'grafica grafica-mini' }, [
-            el('canvas', { id: `g-mod-${fila.indice}` }),
-          ]),
-        ])
+      utiles.map((fila, posicion) =>
+        el(
+          'figure',
+          { class: posicion === 0 ? 'serie-pequena serie-destacada' : 'serie-pequena' },
+          [
+            el('figcaption', {}, [
+              el('strong', { text: fila.modulo }),
+              posicion === 0 && utiles.length > 1
+                ? el('span', { class: 'serie-insignia', text: 'menor cumplimiento' })
+                : null,
+              el('span', {
+                class: 'serie-pequena-valor',
+                text: pct(fila.cumplimiento, 1),
+              }),
+            ]),
+            el('div', { class: 'grafica grafica-mini' }, [
+              el('canvas', { id: `g-mod-${fila.indice}` }),
+            ]),
+          ]
+        )
       )
     );
-    contenedor.append(
+    filaPaneles.append(
       panel(
         'Evolución comparada',
         'Data Quality Score por módulo y periodo. Todas las gráficas comparten ' +
@@ -215,7 +244,7 @@ export function render(contenedor, datos) {
       )
     );
     alPintar(() => {
-      utiles.forEach((fila) => {
+      utiles.forEach((fila, posicion) => {
         lineaTemporal(
           `g-mod-${fila.indice}`,
           etiquetas,
@@ -227,7 +256,9 @@ export function render(contenedor, datos) {
               relleno: 'rgba(0, 128, 107, .10)',
             },
           ],
-          { compacto: true }
+          // La destacada tiene ancho de sobra para rotular los periodos; en
+          // las de contexto el eje de categorías se encimaría.
+          { compacto: posicion !== 0 }
         );
       });
     });

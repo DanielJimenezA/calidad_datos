@@ -8,8 +8,10 @@
  */
 
 import { el, fmt, pct, pp } from '../core/formato.js';
+import { icono } from './iconos.js';
 import {
   colorSecuencial,
+  colorTermico,
   colorVariacion,
   presentacionBanda,
   tinta,
@@ -67,11 +69,13 @@ export function tarjetaKpi(opciones) {
 
   return el(
     'article',
-    {
-      class: `kpi${opciones.acento ? ' kpi-acento' : ''}`,
-      style: opciones.acento ? `--acento:${opciones.acento}` : null,
-    },
-    hijos
+    { class: `kpi kpi-${opciones.tinte || 'menta'}` },
+    [
+      opciones.icono
+        ? el('span', { class: 'kpi-icono', html: icono(opciones.icono, { tamano: 26 }) })
+        : null,
+      el('div', { class: 'kpi-cuerpo' }, hijos),
+    ]
   );
 }
 
@@ -157,7 +161,7 @@ export function vinetaDimension(dimension, { meta = 95 } = {}) {
   const colores = tinta();
   const valor = dimension.cumplimiento;
   const ancho = valor === null ? 0 : Math.max(0.5, valor);
-  const clase = valor === null ? 'vineta-sin-datos' : valor >= meta ? 'vineta-ok' : 'vineta-bajo';
+  const clase = valor === null ? 'vineta-sin-datos' : 'vineta-termica';
   return el('div', { class: 'vineta' }, [
     el('div', { class: 'vineta-encabezado' }, [
       el('span', { class: 'vineta-nombre', text: dimension.nombre }),
@@ -169,7 +173,13 @@ export function vinetaDimension(dimension, { meta = 95 } = {}) {
     ]),
     el('div', { class: 'vineta-pista', role: 'img', 'aria-label':
       `${dimension.nombre}: ${pct(valor, 1)} frente a una meta de ${meta} por ciento` }, [
-      el('div', { class: `vineta-barra ${clase}`, style: `width:${ancho}%` }),
+      el('div', {
+        class: `vineta-barra ${clase}`,
+        style:
+          valor === null
+            ? `width:${ancho}%`
+            : `width:${ancho}%;background:${colorTermico(valor)}`,
+      }),
       el('div', { class: 'vineta-meta', style: `left:${meta}%`, title: `Meta ${meta} %` }),
     ]),
     el('small', {
@@ -196,7 +206,18 @@ export function chip(texto, { tipo = 'neutro', titulo = '' } = {}) {
  * Mapa de calor como tabla accesible: filas y columnas con encabezado, el
  * valor escrito en cada celda y el color sólo como refuerzo.
  */
-export function mapaCalor({ filas, columnas, valor, etiquetaValor, maximo, onClick, tono = 'verde' }) {
+export function mapaCalor({
+  filas,
+  columnas,
+  valor,
+  etiquetaValor,
+  maximo,
+  onClick,
+  tono = 'verde',
+  // Para escalas invertidas: la celda muestra el incumplimiento pero el color
+  // se elige por lo deseable, de modo que rojo siga siendo lo peor.
+  valorColor = null,
+}) {
   const tope = maximo || Math.max(1, ...filas.flatMap((fila) => columnas.map((c) => valor(fila, c) || 0)));
   const cuerpo = filas.map((fila) =>
     el(
@@ -205,7 +226,9 @@ export function mapaCalor({ filas, columnas, valor, etiquetaValor, maximo, onCli
       [el('th', { scope: 'row', text: fila.etiqueta })].concat(
         columnas.map((columna) => {
           const v = valor(fila, columna);
-          const fondo = v === null ? 'transparent' : colorSecuencial(v, tope, tono);
+          const base = v === null ? null : valorColor ? valorColor(v) : v;
+          const fondo =
+            v === null ? 'transparent' : colorSecuencial(base, tope, tono);
           return el('td', {
             class: 'celda-calor',
             style:

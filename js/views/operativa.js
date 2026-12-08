@@ -12,7 +12,7 @@
  */
 
 import { el, etiquetaPeriodo, fmt, norm, pct } from '../core/formato.js';
-import { colorSecuencial } from '../core/tema.js';
+import { colorTermico } from '../core/tema.js';
 import { aviso, chip, panel, vacio } from '../ui/componentes.js';
 import { avisosDeCobertura, bloqueAvisos } from '../ui/avisos.js';
 import { tabla } from '../ui/tabla.js';
@@ -137,7 +137,7 @@ export function render(contenedor, datos) {
           ? el('span', { class: 'sin-dato', text: '—' })
           : el('span', {
               class: 'valor-cumplimiento',
-              style: `--tono:${colorSecuencial(tasa, 100, 'vino')}`,
+              style: `--tono:${colorTermico(100 - tasa)}`,
               text: pct(tasa, 1),
             });
       },

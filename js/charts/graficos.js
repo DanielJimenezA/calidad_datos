@@ -116,7 +116,12 @@ export function lineaTemporal(
         // periodo exacto está en el tooltip.
         x: compacto
           ? { ...base.scales.x, ticks: { display: false }, grid: { display: false } }
-          : base.scales.x,
+          : {
+              ...base.scales.x,
+              // Sin rotación: cuando no caben todas, se rotulan unas cuantas.
+              // Rotadas a 45 grados se encimaban y robaban alto a la gráfica.
+              ticks: { ...base.scales.x.ticks, maxRotation: 0, autoSkip: true },
+            },
         y: {
           ...base.scales.y,
           min: 0,
@@ -133,7 +138,11 @@ export function lineaTemporal(
 }
 
 /** Barras horizontales ordenadas, con el valor escrito junto a cada barra. */
-export function barrasRanking(id, filas, { formato = pct, maximo = 100, onClick } = {}) {
+export function barrasRanking(
+  id,
+  filas,
+  { formato = pct, maximo = 100, onClick, grosorMaximo = 22 } = {}
+) {
   const colores = tinta();
   const base = opcionesBase();
   const etiquetasDirectas = {
@@ -165,7 +174,7 @@ export function barrasRanking(id, filas, { formato = pct, maximo = 100, onClick 
           borderRadius: 4,
           borderSkipped: false,
           barThickness: 'flex',
-          maxBarThickness: 22,
+          maxBarThickness: grosorMaximo,
         },
       ],
     },

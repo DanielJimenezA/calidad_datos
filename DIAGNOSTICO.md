@@ -357,8 +357,15 @@ cromado, que es donde la identidad se lee. Verificación con el validador:
 | | claro | oscuro |
 |---|---|---|
 | Categórica | pasa; CVD ΔE 13.4, visión normal ΔE 21.6 | pasa; CVD ΔE 10.5, normal ΔE 17.7 |
-| Secuencial verde (cumplimiento) | un solo matiz, L monótona 0.96 → 0.29 (ALMENDRA → 627C) | la misma rampa invertida |
-| Secuencial vino (incumplimiento) | un solo matiz, L monótona 0.95 → 0.36 (rosa pastel → 7421C) | la misma rampa invertida |
+| Secuencial verde (magnitud) | un solo matiz, L monótona 0.96 → 0.29 (ALMENDRA → 627C) | la misma rampa invertida |
+| Secuencial vino (magnitud) | un solo matiz, L monótona 0.95 → 0.36 (rosa pastel → 7421C) | la misma rampa invertida |
+| Térmica (escala de bondad) | tres matices institucionales en pastel; texto a 5.61:1 en el peor paso | versión profunda de los mismos matices |
+
+La rampa térmica es la excepción admitida a «magnitud con un solo matiz»: la
+escala no es neutra, va de peor a mejor, y el salto de matiz es justamente la
+información. Por eso se acompaña siempre de su leyenda de escala y del valor
+escrito en cada celda: la diferencia de luminosidad entre los extremos es de
+sólo 0.11, insuficiente por sí sola bajo protanopía.
 | Estado | los cuatro tonos ≥ 3.69:1 | los cuatro ≥ 4.84:1 |
 
 Los cuatro tonos de estado superan 3:1 en ambos modos, cosa que la paleta de
