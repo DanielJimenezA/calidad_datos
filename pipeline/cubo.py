@@ -34,6 +34,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
+from .etiquetas_variables import etiqueta_de
 from .config import (
     BANDAS_SCORE,
     DIMENSIONES,
@@ -169,6 +170,9 @@ def construir_meta(
                     "id": regla["id"],
                     "modulo": dicc_modulos.indice(modulo),
                     "variable": regla["variable"],
+                    # Nombre técnico arriba (llave de resolución de columnas) y
+                    # nombre del aplicativo aquí, para mostrar.
+                    "variable_etiqueta": etiqueta_de(modulo, regla["variable"]),
                     "descripcion": regla["regla"],
                     "tipo": regla["tipo"],
                     "dimension": regla["dimension"],

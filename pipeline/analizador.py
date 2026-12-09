@@ -47,6 +47,7 @@ from .motor import (
     texto,
     valor_mostrar,
 )
+from .etiquetas_variables import etiqueta_de
 from .reglas import variables_requeridas
 
 CAMPOS_DETALLE = [
@@ -59,6 +60,7 @@ CAMPOS_DETALLE = [
     "CLAVE_REGISTRO",
     "REGLA_ID",
     "VARIABLE",
+    "VARIABLE_APLICATIVO",
     "DIMENSION",
     "MOTIVO_CODIGO",
     "MOTIVO",
@@ -230,6 +232,7 @@ def analizar_modulo(
                         "CLAVE_REGISTRO": clave,
                         "REGLA_ID": regla["id"],
                         "VARIABLE": regla["variable"],
+                        "VARIABLE_APLICATIVO": etiqueta_de(modulo, regla["variable"]),
                         "DIMENSION": regla["dimension"],
                         "MOTIVO_CODIGO": veredicto.codigo,
                         "MOTIVO": veredicto.motivo,

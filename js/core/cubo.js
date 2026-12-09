@@ -59,7 +59,14 @@ export class Cubo {
     this.modulos = meta.modulos;
     this.entidades = meta.entidades;
     this.unidades = meta.unidades;
-    this.reglas = meta.reglas;
+    // El catálogo publica el nombre técnico y el del aplicativo. El tablero
+    // muestra el segundo y conserva el primero: es el que la gente escribe al
+    // buscar y el que aparece en el archivo de origen.
+    this.reglas = meta.reglas.map((regla) => ({
+      ...regla,
+      variableTecnica: regla.variable,
+      variable: regla.variable_etiqueta || regla.variable,
+    }));
 
     const grupos = crudo.grupos;
     this.P = Int32Array.from(grupos.p);
@@ -343,6 +350,7 @@ export class Cubo {
           unidad: unidad.nombre,
           reglaId: regla.id,
           variable: regla.variable,
+          variableTecnica: regla.variableTecnica,
           dimension: regla.dimension,
           descripcion: regla.descripcion,
           salud: regla.salud,

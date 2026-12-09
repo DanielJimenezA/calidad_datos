@@ -87,7 +87,37 @@ las reglas de hora «exclusivamente sobre IND_HORA_CITA, IND_INI_ATENCION e
 IND_FIN_ATENCION»: los nombres reales del layout llevan el prefijo `IND_`, pero
 el catálogo usa los nombres sin prefijo y el mapa de columnas no los traduce.
 
-**Corregido en v9**: las seis variables se declaran con sus alias reales y
+**Confirmado contra el diccionario institucional (diciembre 2026)**: las seis
+variables existen en el layout `mc_productividad_consultas_v3` con los nombres
+`CVE_MATRICULA`, `DES_SERVICIO`, `DES_OCASION_SERVICIO_DIAG_PRINCIPAL`,
+`IND_HORA_CITA`, `IND_INI_ATENCION` e `IND_FIN_ATENCION`. El defecto era
+exactamente lo que parecía: no estaban declaradas.
+
+**El mismo diccionario destapó diez variables más en riesgo.** Sus nombres en el
+layout v3 tampoco están entre los alias que declaraba v8.4:
+
+| Nombre canónico en el motor | Nombre real en el layout v3 |
+|---|---|
+| `FECHA_ATENCION` | `FEC_ATENCION` |
+| `PACIENTE_SEXO` | `DES_PACIENTE_SEXO` |
+| `PESO` · `TALLA` | `NUM_PESO` · `NUM_TALLA` |
+| `PRESION_SISTOLICA` | `NUM_PRESION_SISTOLICA` |
+| `PRESION_DIASISTOLICA` | `NUM_PRESION_DIASTOLICA` |
+| `FRECUENCIA_CARDIACA` | `NUM_FREC_CARDIACA` |
+| `FRECUENCIA_RESPIRATORIA` | `NUM_FREC_RESPIRATORIA` |
+| `TEMPERATURA` | `NUM_TEMPERATURA` |
+| `10_PRINCIPAL` | `CVE_CIE_10_PRINCIPAL` |
+
+El corte vigente resolvió esas columnas, así que el extracto que consume el
+proceso todavía usa los nombres anteriores. El día que la fuente pase al layout
+v3, las once reglas que dependen de ellas —incluida la fecha con la que se
+arma toda la serie temporal de MOCE— fallarían en silencio y del mismo modo que
+MOC-80 a MOC-85. También se detectó que el nombre canónico `PRESION_DIASISTOLICA`
+es una errata heredada: el layout escribe `DIASTOLICA`.
+
+**Corregido en v9**: los nombres de ambos layouts quedan declarados como alias,
+de modo que el motor funciona con el extracto actual y con el layout v3 sin
+tocar código. Las seis variables se declaran con sus alias reales y
 `pipeline/reglas.py::validar_catalogo` recorre toda regla reuniendo las
 variables que necesita (`variable`, `other`, `curp`, `reference`, `fields`,
 `campos_clave`) y aborta si alguna no está declarada. La validación corre antes

@@ -23,6 +23,13 @@ corte 2026-11-18 publicado por v8.4.
   layout (`IND_*`). Efecto: 2,917,915 incumplimientos falsos retirados; el
   cumplimiento de MOCE pasa de 70.82 % a 98.06 %.
   *(`pipeline/config.py`)*
+- **Diez variables de MOCE con el nombre del layout v3 sin declarar.**
+  `FEC_ATENCION`, `DES_PACIENTE_SEXO`, `NUM_PESO`, `NUM_TALLA`,
+  `NUM_PRESION_SISTOLICA`, `NUM_PRESION_DIASTOLICA`, `NUM_FREC_CARDIACA`,
+  `NUM_FREC_RESPIRATORIA`, `NUM_TEMPERATURA` y `CVE_CIE_10_PRINCIPAL` quedaron
+  declaradas como alias. El extracto vigente usa los nombres anteriores, pero
+  al migrar al layout v3 once reglas —incluida la fecha que arma toda la serie
+  temporal de MOCE— habrían fallado en silencio igual que MOC-80 a MOC-85.
 - **Identificadores de regla duplicados.** `MOC-82` y `MOC-86` aparecían dos
   veces en el catálogo, de modo que cada registro se evaluaba dos veces contra
   ellas: 1,167,166 veredictos sobre 583,583 registros. El catálogo se deduplicó
@@ -62,6 +69,19 @@ corte 2026-11-18 publicado por v8.4.
   (`js/vendor/chart.umd.js`, 4.4.7, MIT) y el tablero funciona sin internet.
 - **Cabeceras del visor local**: se añadieron `X-Content-Type-Options` y
   `Content-Length`; se conserva la escucha exclusiva en `127.0.0.1`.
+
+### Añadido · nombres del aplicativo
+
+- **Las variables se muestran con el nombre del aplicativo**, no con el nombre
+  técnico de la columna: «Matrícula del personal médico» en lugar de
+  `CVE_MATRICULA`. Las 79 etiquetas provienen de la columna APLICATIVO de los
+  diccionarios de variables institucionales y las genera `gen_etiquetas.py` a
+  `pipeline/etiquetas_variables.py`; ninguna fue redactada a mano.
+- El nombre técnico se conserva en el campo `variable` de cada regla, porque es
+  la llave con la que se resuelve la columna del archivo de origen, y la
+  búsqueda de la vista operativa acepta los dos.
+- La etiqueta viaja también al Excel consolidado (columna
+  `VARIABLE_APLICATIVO`) y al detalle privado en Parquet.
 
 ### Añadido · modelo de calidad
 

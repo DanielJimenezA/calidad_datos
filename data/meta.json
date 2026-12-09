@@ -2,64 +2,13 @@
  "version": "9.0.0",
  "formato_cubo": "2.0",
  "reglas_version": "v9-reglas",
- "generado": "2026-12-08T13:55:42",
+ "generado": "2026-12-09T13:36:55",
  "fuente": {
-  "origen": "procesamiento_v9",
-  "corte": "2026-12-08",
-  "archivos": {
-   "MOCE": "MoCE corte 03122026.csv",
-   "Urgencias": "MV_INGRESO_EGRESO_URGENCIAS_03122026.csv",
-   "Egresos": "MV_INGRESO_EGRESO_HOSPITAL_03122026.csv",
-   "Cirugías": "MV_CIRUGIA_03122026.csv",
-   "Egresos UCI": "MV_INGRESO_EGRESO_UCI_03122026.csv"
-  },
-  "lectura": {
-   "MOCE": {
-    "motor": "pandas",
-    "archivo": "MoCE corte 03122026.csv",
-    "filas_descartadas": 0,
-    "codificacion": "latin-1",
-    "separador": ",",
-    "filas": 684117,
-    "segundos": 19.08
-   },
-   "Urgencias": {
-    "motor": "pandas",
-    "archivo": "MV_INGRESO_EGRESO_URGENCIAS_03122026.csv",
-    "filas_descartadas": 0,
-    "codificacion": "utf-8-sig",
-    "separador": "|",
-    "filas": 664175,
-    "segundos": 12.15
-   },
-   "Egresos": {
-    "motor": "pandas",
-    "archivo": "MV_INGRESO_EGRESO_HOSPITAL_03122026.csv",
-    "filas_descartadas": 0,
-    "codificacion": "utf-8-sig",
-    "separador": "|",
-    "filas": 140072,
-    "segundos": 2.41
-   },
-   "Cirugías": {
-    "motor": "pandas",
-    "archivo": "MV_CIRUGIA_03122026.csv",
-    "filas_descartadas": 0,
-    "codificacion": "utf-8-sig",
-    "separador": "|",
-    "filas": 71381,
-    "segundos": 2.42
-   },
-   "Egresos UCI": {
-    "motor": "pandas",
-    "archivo": "MV_INGRESO_EGRESO_UCI_03122026.csv",
-    "filas_descartadas": 0,
-    "codificacion": "utf-8-sig",
-    "separador": "|",
-    "filas": 5690,
-    "segundos": 0.12
-   }
-  }
+  "origen": "migracion_v8.4",
+  "corte": "2026-11-18",
+  "generado_v8": "2026-11-18T18:18:14",
+  "reglas_version_v8": "v6-reglas",
+  "nota": "Datos migrados del último corte de v8.4. El detalle por motivo de incumplimiento y las dimensiones de integridad, unicidad y oportunidad requieren reprocesar las cinco fuentes con v9."
  },
  "modelo_calidad": {
   "dimensiones": [
@@ -203,10 +152,6 @@
    "nombre": "Puebla"
   },
   {
-   "codigo": "SP",
-   "nombre": "San Luis Potosí"
-  },
-  {
    "codigo": "SR",
    "nombre": "Sonora"
   },
@@ -243,13 +188,6 @@
    "clues": "BCIMB000734",
    "nombre": "HOSPITAL GENERAL TIJUANA",
    "municipio": "TIJUANA",
-   "entidad": "BAJA CALIFORNIA",
-   "en_catalogo": true
-  },
-  {
-   "clues": "BCIMB001702",
-   "nombre": "HOSPITAL MATERNO INFANTIL",
-   "municipio": "MEXICALI",
    "entidad": "BAJA CALIFORNIA",
    "en_catalogo": true
   },
@@ -376,20 +314,6 @@
    "clues": "CCIMB001164",
    "nombre": "HOSPITAL INTEGRAL XPUJIL",
    "municipio": "CALAKMUL",
-   "entidad": "CAMPECHE",
-   "en_catalogo": true
-  },
-  {
-   "clues": "CCIMB001362",
-   "nombre": "HOSPITAL INTEGRAL DE CALKINÍ",
-   "municipio": "CALKINI",
-   "entidad": "CAMPECHE",
-   "en_catalogo": true
-  },
-  {
-   "clues": "CCIMB001432",
-   "nombre": "CEO: CENTRO ESTATAL DE ONCOLOGÍA DE CAMPECHE",
-   "municipio": "CAMPECHE",
    "entidad": "CAMPECHE",
    "en_catalogo": true
   },
@@ -905,13 +829,6 @@
    "en_catalogo": true
   },
   {
-   "clues": "GTIMB000015",
-   "nombre": "HOSPITAL REGIONAL DE ALTA ESPECIALIDAD DEL BAJÍO",
-   "municipio": "LEON",
-   "entidad": "HRAE",
-   "en_catalogo": true
-  },
-  {
    "clues": "GTIMB000020",
    "nombre": "CENTRO DE EXCELENCIA EN PARTERÍA Y BIENESTAR",
    "municipio": "SAN MIGUEL DE ALLENDE",
@@ -1108,13 +1025,6 @@
    "en_catalogo": true
   },
   {
-   "clues": "MCIMB010224",
-   "nombre": "HOSPITAL MUNICIPAL DE CHICONCUAC",
-   "municipio": "CHICONCUAC",
-   "entidad": "MÉXICO",
-   "en_catalogo": true
-  },
-  {
    "clues": "MCIMB010825",
    "nombre": "HOSPITAL MUNICIPAL IXTAPALUCA LEONA VICARIO BICENTENARIO",
    "municipio": "IXTAPALUCA",
@@ -1139,13 +1049,6 @@
    "clues": "MCIMB012143",
    "nombre": "HOSPITAL MATERNO INFANTIL MIGUEL HIDALGO Y COSTILLA LOS REYES LA PAZ",
    "municipio": "LA PAZ",
-   "entidad": "MÉXICO",
-   "en_catalogo": true
-  },
-  {
-   "clues": "MCIMB012271",
-   "nombre": "H.G. VALENTÍN GÓMEZ FARÍAS (SAN FRANCISCO ZENTLALPAN)",
-   "municipio": "AMECAMECA",
    "entidad": "MÉXICO",
    "en_catalogo": true
   },
@@ -1290,13 +1193,6 @@
    "en_catalogo": true
   },
   {
-   "clues": "NTIMB001246",
-   "nombre": "HOSPITAL CIVIL DR. ANTONIO GONZÁLEZ GUEVARA",
-   "municipio": "TEPIC",
-   "entidad": "NAYARIT",
-   "en_catalogo": true
-  },
-  {
    "clues": "NTIMB001654",
    "nombre": "HOSPITAL GENERAL SAN FRANCISCO",
    "municipio": "BAHIA DE BANDERAS",
@@ -1304,22 +1200,8 @@
    "en_catalogo": true
   },
   {
-   "clues": "NTIMB001724",
-   "nombre": "HOSPITAL GENERAL SANTIAGO IXCUINTLA",
-   "municipio": "SANTIAGO IXCUINTLA",
-   "entidad": "NAYARIT",
-   "en_catalogo": true
-  },
-  {
    "clues": "NTIMB001765",
    "nombre": "CENTRO ESTATAL DE CANCEROLOGÍA",
-   "municipio": "TEPIC",
-   "entidad": "NAYARIT",
-   "en_catalogo": true
-  },
-  {
-   "clues": "NTIMB002086",
-   "nombre": "UNEMES DE CIRUGÍA AMBULATORIA",
    "municipio": "TEPIC",
    "entidad": "NAYARIT",
    "en_catalogo": true
@@ -1332,13 +1214,6 @@
    "en_catalogo": true
   },
   {
-   "clues": "NTIMB002523",
-   "nombre": "HOSPITAL BASICO COMUNITARIO DE TONDOROQUE",
-   "municipio": "BAHIA DE BANDERAS",
-   "entidad": "NAYARIT",
-   "en_catalogo": true
-  },
-  {
    "clues": "NTIMB002540",
    "nombre": "UNIDAD DE HEMODIÁLISIS",
    "municipio": "TEPIC",
@@ -1346,23 +1221,9 @@
    "en_catalogo": true
   },
   {
-   "clues": "NTIMB002622",
-   "nombre": "HOSPITAL BÁSICO COMUNITARIO DE COMPOSTELA",
-   "municipio": "COMPOSTELA",
-   "entidad": "NAYARIT",
-   "en_catalogo": true
-  },
-  {
    "clues": "NTIMB002634",
    "nombre": "HOSPITAL BASICO COMUNITARIO DE TECUALA",
    "municipio": "TECUALA",
-   "entidad": "NAYARIT",
-   "en_catalogo": true
-  },
-  {
-   "clues": "NTIMB002646",
-   "nombre": "HOSPITAL BASICO COMUNITARIO LAS VARAS",
-   "municipio": "COMPOSTELA",
    "entidad": "NAYARIT",
    "en_catalogo": true
   },
@@ -1395,13 +1256,6 @@
    "en_catalogo": true
   },
   {
-   "clues": "PLIMB000100",
-   "nombre": "HOSPITAL COMUNITARIO AHUACATLÁN",
-   "municipio": "AHUACATLAN",
-   "entidad": "PUEBLA",
-   "en_catalogo": true
-  },
-  {
    "clues": "PLIMB000351",
    "nombre": "HOSPITAL COMUNITARIO DE AYOTOXCO",
    "municipio": "AYOTOXCO DE GUERRERO",
@@ -1430,20 +1284,6 @@
    "en_catalogo": true
   },
   {
-   "clues": "PLIMB003571",
-   "nombre": "HOSPITAL INTEGRAL ZAPOTITLAN DE MENDEZ",
-   "municipio": "ZAPOTITLAN DE MENDEZ",
-   "entidad": "PUEBLA",
-   "en_catalogo": true
-  },
-  {
-   "clues": "PLIMB004020",
-   "nombre": "HOSPITAL COMUNITARIO TLAOLA",
-   "municipio": "TLAOLA",
-   "entidad": "PUEBLA",
-   "en_catalogo": true
-  },
-  {
    "clues": "PLIMB004732",
    "nombre": "HOSPITAL INTEGRAL ZACAPOAXTLA",
    "municipio": "ZACAPOAXTLA",
@@ -1458,37 +1298,9 @@
    "en_catalogo": true
   },
   {
-   "clues": "PLIMB004954",
-   "nombre": "HOSPITAL INTEGRAL SAN JOSÉ CHIAPA",
-   "municipio": "SAN JOSE CHIAPA",
-   "entidad": "PUEBLA",
-   "en_catalogo": true
-  },
-  {
    "clues": "PLIMB005070",
    "nombre": "HOSPITAL GENERAL TLATLAUQUITEPEC",
    "municipio": "TLATLAUQUITEPEC",
-   "entidad": "PUEBLA",
-   "en_catalogo": true
-  },
-  {
-   "clues": "PLIMB005263",
-   "nombre": "HOSPITAL INTEGRAL ACAJETE-TEPETZALA",
-   "municipio": "ACAJETE",
-   "entidad": "PUEBLA",
-   "en_catalogo": true
-  },
-  {
-   "clues": "PLIMB005601",
-   "nombre": "HOSPITAL INTEGRAL DE XICOTEPEC",
-   "municipio": "XICOTEPEC",
-   "entidad": "PUEBLA",
-   "en_catalogo": true
-  },
-  {
-   "clues": "PLIMB005794",
-   "nombre": "HOSPITAL COMUNITARIO QUIMIXTLAN",
-   "municipio": "QUIMIXTLAN",
    "entidad": "PUEBLA",
    "en_catalogo": true
   },
@@ -1500,143 +1312,10 @@
    "en_catalogo": true
   },
   {
-   "clues": "PLIMB006103",
-   "nombre": "HOSPITAL GENERAL DE ZACATLÁN",
-   "municipio": "ZACATLAN",
-   "entidad": "PUEBLA",
-   "en_catalogo": true
-  },
-  {
-   "clues": "PLIMB006885",
-   "nombre": "HOSPITAL GENERAL HUAUCHINANGO",
-   "municipio": "HUAUCHINANGO",
-   "entidad": "PUEBLA",
-   "en_catalogo": true
-  },
-  {
-   "clues": "PLIMB007112",
-   "nombre": "HOSPITAL GENERAL DE CUETZALAN",
-   "municipio": "CUETZALAN DEL PROGRESO",
-   "entidad": "PUEBLA",
-   "en_catalogo": true
-  },
-  {
-   "clues": "PLIMB007136",
-   "nombre": "HOSPITAL COMUNITARIO DE TETELA DE OCAMPO",
-   "municipio": "TETELA DE OCAMPO",
-   "entidad": "PUEBLA",
-   "en_catalogo": true
-  },
-  {
    "clues": "PLIMB007170",
    "nombre": "HOSPITAL GENERAL TECAMACHALCO",
    "municipio": "TECAMACHALCO",
    "entidad": "PUEBLA",
-   "en_catalogo": true
-  },
-  {
-   "clues": "PLIMB007305",
-   "nombre": "HOSPITAL COMUNITARIO PAHUATLÁN DE VALLE",
-   "municipio": "PAHUATLAN",
-   "entidad": "PUEBLA",
-   "en_catalogo": true
-  },
-  {
-   "clues": "PLIMB007416",
-   "nombre": "HOSPITAL INTEGRAL VENUSTIANO CARRANZA",
-   "municipio": "VENUSTIANO CARRANZA",
-   "entidad": "PUEBLA",
-   "en_catalogo": true
-  },
-  {
-   "clues": "SPIMB000042",
-   "nombre": "HOSPITAL COMUNITARIO AQUISMON",
-   "municipio": "AQUISMON",
-   "entidad": "SAN LUIS POTOSÍ",
-   "en_catalogo": true
-  },
-  {
-   "clues": "SPIMB000240",
-   "nombre": "HOSPITAL GENERAL CD. VALLES",
-   "municipio": "CIUDAD VALLES",
-   "entidad": "SAN LUIS POTOSÍ",
-   "en_catalogo": true
-  },
-  {
-   "clues": "SPIMB000585",
-   "nombre": "HOSPITAL GENERAL DE RÍOVERDE",
-   "municipio": "RIOVERDE",
-   "entidad": "SAN LUIS POTOSÍ",
-   "en_catalogo": true
-  },
-  {
-   "clues": "SPIMB000643",
-   "nombre": "HOSPITAL COMUNITARIO SALINAS DE HIDALGO",
-   "municipio": "SALINAS",
-   "entidad": "SAN LUIS POTOSÍ",
-   "en_catalogo": true
-  },
-  {
-   "clues": "SPIMB001804",
-   "nombre": "HOSPITAL COMUNITARIO VILLA DE ARISTA",
-   "municipio": "VILLA DE ARISTA",
-   "entidad": "SAN LUIS POTOSÍ",
-   "en_catalogo": true
-  },
-  {
-   "clues": "SPIMB001920",
-   "nombre": "HOSPITAL COMUNITARIO EBANO",
-   "municipio": "EBANO",
-   "entidad": "SAN LUIS POTOSÍ",
-   "en_catalogo": true
-  },
-  {
-   "clues": "SPIMB002125",
-   "nombre": "HOSPITAL GENERAL DE MATEHUALA",
-   "municipio": "MATEHUALA",
-   "entidad": "SAN LUIS POTOSÍ",
-   "en_catalogo": true
-  },
-  {
-   "clues": "SPIMB002574",
-   "nombre": "HOSPITAL REGIONAL DE ALTA ESPECIALIDAD DR.IGNACIO MORONES PRIETO",
-   "municipio": "SAN LUIS POTOSI",
-   "entidad": "SAN LUIS POTOSÍ",
-   "en_catalogo": true
-  },
-  {
-   "clues": "SPIMB002801",
-   "nombre": "HOSPITAL COMUNITARIO DE TAMUIN",
-   "municipio": "TAMUIN",
-   "entidad": "SAN LUIS POTOSÍ",
-   "en_catalogo": true
-  },
-  {
-   "clues": "SPIMB002813",
-   "nombre": "HOSPITAL BASICO COMUNITARIO DE XILITLA",
-   "municipio": "XILITLA",
-   "entidad": "SAN LUIS POTOSÍ",
-   "en_catalogo": true
-  },
-  {
-   "clues": "SPIMB002965",
-   "nombre": "HOSPITAL DE LA NIÑEZ Y LA MUJER DR. ALBERTO LÓPEZ HERMOSA",
-   "municipio": "SAN LUIS POTOSI",
-   "entidad": "SAN LUIS POTOSÍ",
-   "en_catalogo": true
-  },
-  {
-   "clues": "SPIMB002970",
-   "nombre": "HOSPITAL GENERAL DE SOLEDAD DE GRACIANO SÁNCHEZ",
-   "municipio": "SOLEDAD DE GRACIANO SANCHEZ",
-   "entidad": "SAN LUIS POTOSÍ",
-   "en_catalogo": true
-  },
-  {
-   "clues": "SRIMB000016",
-   "nombre": "HOSPITAL COMUNITARIO VICAM SWITCH",
-   "municipio": "GUAYMAS",
-   "entidad": "SONORA",
    "en_catalogo": true
   },
   {
@@ -1650,27 +1329,6 @@
    "clues": "SRIMB000914",
    "nombre": "HOSPITAL INFANTIL DEL ESTADO DE SONORA",
    "municipio": "HERMOSILLO",
-   "entidad": "SONORA",
-   "en_catalogo": true
-  },
-  {
-   "clues": "SRIMB000926",
-   "nombre": "HOSPITAL PSIQUIÁTRICO CRUZ DEL NORTE HILLO",
-   "municipio": "HERMOSILLO",
-   "entidad": "SONORA",
-   "en_catalogo": true
-  },
-  {
-   "clues": "SRIMB000931",
-   "nombre": "CENTRO DE HIGIENE MENTAL DR. CARLOS NAVA MUÑOZ",
-   "municipio": "HERMOSILLO",
-   "entidad": "SONORA",
-   "en_catalogo": true
-  },
-  {
-   "clues": "SRIMB001404",
-   "nombre": "HOSPITAL GENERAL NAVOJOA",
-   "municipio": "NAVOJOA",
    "entidad": "SONORA",
    "en_catalogo": true
   },
@@ -1710,13 +1368,6 @@
    "en_catalogo": true
   },
   {
-   "clues": "SRIMB002360",
-   "nombre": "HOSPITAL GENERAL DE AGUA PRIETA",
-   "municipio": "AGUA PRIETA",
-   "entidad": "SONORA",
-   "en_catalogo": true
-  },
-  {
    "clues": "SRIMB002594",
    "nombre": "HOSPITAL GENERAL DEL BAJO RIO MAYO",
    "municipio": "HUATABAMPO",
@@ -1729,6 +1380,13 @@
    "municipio": "HERMOSILLO",
    "entidad": "SONORA",
    "en_catalogo": true
+  },
+  {
+   "clues": "SRSSA002191",
+   "nombre": "Nombre no disponible",
+   "municipio": "",
+   "entidad": "",
+   "en_catalogo": false
   },
   {
    "clues": "TCIMB000803",
@@ -1836,80 +1494,10 @@
    "en_catalogo": true
   },
   {
-   "clues": "TSIMB000012",
-   "nombre": "HOSPITAL INTEGRAL ABASOLO",
-   "municipio": "ABASOLO",
-   "entidad": "TAMAULIPAS",
-   "en_catalogo": true
-  },
-  {
-   "clues": "TSIMB000082",
-   "nombre": "HOSPITAL INTEGRAL ALDAMA",
-   "municipio": "ALDAMA",
-   "entidad": "TAMAULIPAS",
-   "en_catalogo": true
-  },
-  {
-   "clues": "TSIMB001260",
-   "nombre": "HOSPITAL GENERAL REYNOSA DR. JOSÉ MARÍA CANTÚ GARZA",
-   "municipio": "REYNOSA",
-   "entidad": "TAMAULIPAS",
-   "en_catalogo": true
-  },
-  {
-   "clues": "TSIMB001535",
-   "nombre": "HOSPITAL GENERAL SAN FERNANDO",
-   "municipio": "SAN FERNANDO",
-   "entidad": "TAMAULIPAS",
-   "en_catalogo": true
-  },
-  {
-   "clues": "TSIMB001931",
-   "nombre": "HOSPITAL INFANTIL DE TAMAULIPAS",
-   "municipio": "VICTORIA",
-   "entidad": "TAMAULIPAS",
-   "en_catalogo": true
-  },
-  {
-   "clues": "TSIMB001943",
-   "nombre": "HOSPITAL GENERAL CIVIL VICTORIA DR. JOSÉ MACÍAS HERNÁNDEZ",
-   "municipio": "VICTORIA",
-   "entidad": "TAMAULIPAS",
-   "en_catalogo": true
-  },
-  {
-   "clues": "TSIMB002520",
-   "nombre": "HOSPITAL GENERAL DE TAMPICO DR. CARLOS CANSECO",
-   "municipio": "TAMPICO",
-   "entidad": "TAMAULIPAS",
-   "en_catalogo": true
-  },
-  {
-   "clues": "TSIMB002713",
-   "nombre": "HOSPITAL GENERAL MATERNO INFANTIL DE REYNOSA",
-   "municipio": "REYNOSA",
-   "entidad": "TAMAULIPAS",
-   "en_catalogo": true
-  },
-  {
    "clues": "TSIMB002865",
    "nombre": "HOSPITAL REGIONAL DE ALTA ESPECIALIDAD EN CD VICTORIA BICENTENARIO 2010",
    "municipio": "VICTORIA",
    "entidad": "HRAE",
-   "en_catalogo": true
-  },
-  {
-   "clues": "TSIMB003075",
-   "nombre": "HOSPITAL GENERAL RÍO BRAVO",
-   "municipio": "RIO BRAVO",
-   "entidad": "TAMAULIPAS",
-   "en_catalogo": true
-  },
-  {
-   "clues": "TSIMB003483",
-   "nombre": "HOSPITAL INTEGRAL MIGUEL ALEMÁN",
-   "municipio": "MIGUEL ALEMAN",
-   "entidad": "TAMAULIPAS",
    "en_catalogo": true
   },
   {
@@ -2072,90 +1660,98 @@
    "id": "MOC-80",
    "modulo": 0,
    "variable": "CVE_MATRICULA",
+   "variable_etiqueta": "Matrícula del personal médico",
    "descripcion": "Obligatoria, alfanumérica y máximo 12 caracteres",
    "tipo": "required_alnum_max",
    "dimension": "validity",
    "informativa": false,
    "origen": "v8.4",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sospechosa",
+   "salud_motivo": "Reprueba el 100% de 583,583 evaluaciones en 193 unidades. Un incumplimiento universal indica defecto de regla o de mapeo antes que un problema de captura. Se excluye del score hasta su validación."
   },
   {
    "id": "MOC-81",
    "modulo": 0,
    "variable": "DES_SERVICIO",
+   "variable_etiqueta": "Descripción del Servicio",
    "descripcion": "Obligatoria, texto alfanumérico y máximo 250 caracteres",
    "tipo": "required_text_max",
    "dimension": "validity",
    "informativa": false,
    "origen": "v8.4",
-   "salud": "sin_datos",
-   "salud_motivo": "La regla no se evaluó en esta ejecución: faltan variables en el archivo de origen."
+   "salud": "sospechosa",
+   "salud_motivo": "Reprueba el 100% de 583,583 evaluaciones en 193 unidades. Un incumplimiento universal indica defecto de regla o de mapeo antes que un problema de captura. Se excluye del score hasta su validación."
   },
   {
    "id": "MOC-82",
    "modulo": 0,
    "variable": "DES_OCASION_SERVICIO_DIAG_PRINCIPAL",
+   "variable_etiqueta": "Ocasión de servicio de diagnóstico principal",
    "descripcion": "Obligatoria cuando INI_ATENCION está informado; máximo 100 caracteres",
    "tipo": "conditional_text_max",
    "dimension": "completeness",
    "informativa": false,
    "origen": "v8.4",
-   "salud": "sin_datos",
-   "salud_motivo": "La regla no se evaluó en esta ejecución: faltan variables en el archivo de origen."
+   "salud": "sin_evaluar",
+   "salud_motivo": "La regla no produjo ninguna evaluación: todos los registros resultaron NO APLICA. Revise la condición o el mapeo de columnas."
   },
   {
    "id": "MOC-83",
    "modulo": 0,
    "variable": "HORA_CITA",
+   "variable_etiqueta": "Hora de la cita",
    "descripcion": "Obligatoria; hora válida en formato de 24 horas",
    "tipo": "required_time",
    "dimension": "validity",
    "informativa": false,
    "origen": "v8.4",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sospechosa",
+   "salud_motivo": "Reprueba el 100% de 583,583 evaluaciones en 193 unidades. Un incumplimiento universal indica defecto de regla o de mapeo antes que un problema de captura. Se excluye del score hasta su validación."
   },
   {
    "id": "MOC-84",
    "modulo": 0,
    "variable": "INI_ATENCION",
+   "variable_etiqueta": "Hora de Inicio de atención",
    "descripcion": "Obligatoria; hora válida en formato de 24 horas",
    "tipo": "required_time",
    "dimension": "validity",
    "informativa": false,
    "origen": "v8.4",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sospechosa",
+   "salud_motivo": "Reprueba el 100% de 583,583 evaluaciones en 193 unidades. Un incumplimiento universal indica defecto de regla o de mapeo antes que un problema de captura. Se excluye del score hasta su validación."
   },
   {
    "id": "MOC-85",
    "modulo": 0,
    "variable": "FIN_ATENCION",
+   "variable_etiqueta": "Hora de fin de atención",
    "descripcion": "Obligatoria; hora válida en formato de 24 horas",
    "tipo": "required_time",
    "dimension": "validity",
    "informativa": false,
    "origen": "v8.4",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sospechosa",
+   "salud_motivo": "Reprueba el 100% de 583,583 evaluaciones en 193 unidades. Un incumplimiento universal indica defecto de regla o de mapeo antes que un problema de captura. Se excluye del score hasta su validación."
   },
   {
    "id": "MOC-86",
    "modulo": 0,
    "variable": "FIN_ATENCION",
+   "variable_etiqueta": "Hora de fin de atención",
    "descripcion": "Hora de fin igual o posterior a la de inicio",
    "tipo": "time_order",
    "dimension": "consistency",
    "informativa": false,
    "origen": "v8.4",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sin_evaluar",
+   "salud_motivo": "La regla no produjo ninguna evaluación: todos los registros resultaron NO APLICA. Revise la condición o el mapeo de columnas."
   },
   {
    "id": "MOC-01",
    "modulo": 0,
    "variable": "CLUES",
+   "variable_etiqueta": "CLUES",
    "descripcion": "No nula, 11 caracteres e IMB en posiciones 3-5",
    "tipo": "clues",
    "dimension": "validity",
@@ -2168,6 +1764,7 @@
    "id": "MOC-03",
    "modulo": 0,
    "variable": "FEC_NACIMIENTO",
+   "variable_etiqueta": "Fecha de nacimiento",
    "descripcion": "No puede ser nula y debe ser fecha válida",
    "tipo": "required_date",
    "dimension": "validity",
@@ -2180,6 +1777,7 @@
    "id": "MOC-04",
    "modulo": 0,
    "variable": "FEC_NACIMIENTO",
+   "variable_etiqueta": "Fecha de nacimiento",
    "descripcion": "Debe coincidir con YYMMDD de CVE_CURP",
    "tipo": "birth_curp",
    "dimension": "consistency",
@@ -2192,6 +1790,7 @@
    "id": "MOC-05",
    "modulo": 0,
    "variable": "CVE_CURP",
+   "variable_etiqueta": "CURP",
    "descripcion": "No nula y estructura básica de CURP válida",
    "tipo": "curp",
    "dimension": "validity",
@@ -2204,6 +1803,7 @@
    "id": "MOC-06",
    "modulo": 0,
    "variable": "PACIENTE_SEXO",
+   "variable_etiqueta": "Sexo",
    "descripcion": "No nulo y debe coincidir con sexo de CURP",
    "tipo": "sex_curp",
    "dimension": "consistency",
@@ -2216,6 +1816,7 @@
    "id": "MOC-07",
    "modulo": 0,
    "variable": "PESO",
+   "variable_etiqueta": "Peso",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2228,6 +1829,7 @@
    "id": "MOC-08",
    "modulo": 0,
    "variable": "TALLA",
+   "variable_etiqueta": "Talla",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2240,6 +1842,7 @@
    "id": "MOC-09",
    "modulo": 0,
    "variable": "PRESION_SISTOLICA",
+   "variable_etiqueta": "TA sistólica",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2252,6 +1855,7 @@
    "id": "MOC-10",
    "modulo": 0,
    "variable": "PRESION_DIASISTOLICA",
+   "variable_etiqueta": "TA diástolica",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2264,6 +1868,7 @@
    "id": "MOC-11",
    "modulo": 0,
    "variable": "FRECUENCIA_CARDIACA",
+   "variable_etiqueta": "Frecuencia cardiaca",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2276,6 +1881,7 @@
    "id": "MOC-12",
    "modulo": 0,
    "variable": "FRECUENCIA_RESPIRATORIA",
+   "variable_etiqueta": "Frecuencia respiratoria",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2288,6 +1894,7 @@
    "id": "MOC-13",
    "modulo": 0,
    "variable": "TEMPERATURA",
+   "variable_etiqueta": "Temperatura",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2300,6 +1907,7 @@
    "id": "MOC-14",
    "modulo": 0,
    "variable": "10_PRINCIPAL",
+   "variable_etiqueta": "Diagnóstico Principal CIE10",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2312,42 +1920,46 @@
    "id": "MOC-INT-01",
    "modulo": 0,
    "variable": "CLUES",
+   "variable_etiqueta": "CLUES",
    "descripcion": "La CLUES debe existir en el catálogo oficial de unidades",
    "tipo": "clues_catalogo",
    "dimension": "integrity",
    "informativa": false,
    "origen": "v9.0",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
   },
   {
    "id": "MOC-UNQ-01",
    "modulo": 0,
    "variable": "CLAVE_REGISTRO",
+   "variable_etiqueta": "Clave del registro",
    "descripcion": "La clave del registro no debe repetirse dentro del módulo",
    "tipo": "clave_unica",
    "dimension": "uniqueness",
    "informativa": false,
    "origen": "v9.0",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
   },
   {
    "id": "MOC-TMP-01",
    "modulo": 0,
    "variable": "FECHA_ATENCION",
+   "variable_etiqueta": "Fecha y hora de cita",
    "descripcion": "La fecha del evento debe ser plausible y no posterior al corte",
    "tipo": "fecha_en_ventana",
    "dimension": "timeliness",
    "informativa": false,
    "origen": "v9.0",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
   },
   {
    "id": "URG-01",
    "modulo": 1,
    "variable": "CVE_REGISTRO_URG",
+   "variable_etiqueta": "Clave de registro de urgencias",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2360,6 +1972,7 @@
    "id": "URG-02",
    "modulo": 1,
    "variable": "CLUES",
+   "variable_etiqueta": "CLUES",
    "descripcion": "No nula, 11 caracteres e IMB en posiciones 3-5",
    "tipo": "clues",
    "dimension": "validity",
@@ -2372,6 +1985,7 @@
    "id": "URG-03",
    "modulo": 1,
    "variable": "FECHA_HORA_INICIO_TRIAGE",
+   "variable_etiqueta": "Fecha y hora de inicio de TRIAGE",
    "descripcion": "No puede ser nula y debe ser fecha/hora válida",
    "tipo": "required_date",
    "dimension": "validity",
@@ -2384,6 +1998,7 @@
    "id": "URG-04",
    "modulo": 1,
    "variable": "FECHA_HORA_TERMINO_TRIAGE",
+   "variable_etiqueta": "Fecha y hora de termino de TRIAGE",
    "descripcion": "No puede ser nula y debe ser fecha/hora válida",
    "tipo": "required_date",
    "dimension": "validity",
@@ -2396,6 +2011,7 @@
    "id": "URG-05",
    "modulo": 1,
    "variable": "FECHA_HORA_INGRESO",
+   "variable_etiqueta": "Fecha y hora de ingreso",
    "descripcion": "No puede ser nula y debe ser fecha/hora válida",
    "tipo": "required_date",
    "dimension": "validity",
@@ -2408,6 +2024,7 @@
    "id": "URG-06",
    "modulo": 1,
    "variable": "DX_INGRESO",
+   "variable_etiqueta": "Diagnóstico de ingreso",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2420,6 +2037,7 @@
    "id": "URG-07",
    "modulo": 1,
    "variable": "FECHA_HORA_EGRESO",
+   "variable_etiqueta": "Fecha y hora de egreso",
    "descripcion": "No puede ser nula y debe ser fecha/hora válida",
    "tipo": "required_date",
    "dimension": "validity",
@@ -2432,6 +2050,7 @@
    "id": "URG-08",
    "modulo": 1,
    "variable": "DX_PRIN_EGRESO",
+   "variable_etiqueta": "Diagnóstico principal de egreso",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2444,42 +2063,46 @@
    "id": "URG-INT-01",
    "modulo": 1,
    "variable": "CLUES",
+   "variable_etiqueta": "CLUES",
    "descripcion": "La CLUES debe existir en el catálogo oficial de unidades",
    "tipo": "clues_catalogo",
    "dimension": "integrity",
    "informativa": false,
    "origen": "v9.0",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
   },
   {
    "id": "URG-UNQ-01",
    "modulo": 1,
    "variable": "CLAVE_REGISTRO",
+   "variable_etiqueta": "Clave del registro",
    "descripcion": "La clave del registro no debe repetirse dentro del módulo",
    "tipo": "clave_unica",
    "dimension": "uniqueness",
    "informativa": false,
    "origen": "v9.0",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
   },
   {
    "id": "URG-TMP-01",
    "modulo": 1,
    "variable": "FECHA_HORA_INGRESO",
+   "variable_etiqueta": "Fecha y hora de ingreso",
    "descripcion": "La fecha del evento debe ser plausible y no posterior al corte",
    "tipo": "fecha_en_ventana",
    "dimension": "timeliness",
    "informativa": false,
    "origen": "v9.0",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
   },
   {
    "id": "EGR-01",
    "modulo": 2,
    "variable": "CVE_REGISTRO_HOS",
+   "variable_etiqueta": "Clave de registro de hospital",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2492,6 +2115,7 @@
    "id": "EGR-02",
    "modulo": 2,
    "variable": "CVE_REGISTRO_URG",
+   "variable_etiqueta": "Clave de registro de urgencias",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2504,6 +2128,7 @@
    "id": "EGR-03",
    "modulo": 2,
    "variable": "CLUES",
+   "variable_etiqueta": "CLUES",
    "descripcion": "No nula, 11 caracteres e IMB en posiciones 3-5",
    "tipo": "clues",
    "dimension": "validity",
@@ -2516,6 +2141,7 @@
    "id": "EGR-04",
    "modulo": 2,
    "variable": "FECHA_HORA_INGRESO",
+   "variable_etiqueta": "Fecha y hora de ingreso",
    "descripcion": "No puede ser nula y debe ser fecha/hora válida",
    "tipo": "required_date",
    "dimension": "validity",
@@ -2528,6 +2154,7 @@
    "id": "EGR-05",
    "modulo": 2,
    "variable": "PROCEDENCIA",
+   "variable_etiqueta": "Procedencia",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2540,6 +2167,7 @@
    "id": "EGR-06",
    "modulo": 2,
    "variable": "DESC_ESP_INGRESO",
+   "variable_etiqueta": "Especialidad de ingreso",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2552,6 +2180,7 @@
    "id": "EGR-07",
    "modulo": 2,
    "variable": "DX_INGRESO",
+   "variable_etiqueta": "Diagnóstico de ingreso",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2564,6 +2193,7 @@
    "id": "EGR-08",
    "modulo": 2,
    "variable": "FECHA_HORA_EGRESO",
+   "variable_etiqueta": "Fecha y hora de egreso",
    "descripcion": "No puede ser nula y debe ser fecha/hora válida",
    "tipo": "required_date",
    "dimension": "validity",
@@ -2576,6 +2206,7 @@
    "id": "EGR-09",
    "modulo": 2,
    "variable": "DX_PRIN_EGRESO",
+   "variable_etiqueta": "Diagnóstico principal de egreso",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2588,6 +2219,7 @@
    "id": "EGR-10",
    "modulo": 2,
    "variable": "PAC_FECHANAC",
+   "variable_etiqueta": "Fecha de nacimiento del paciente",
    "descripcion": "No puede ser nula y debe ser fecha válida",
    "tipo": "required_date",
    "dimension": "validity",
@@ -2600,6 +2232,7 @@
    "id": "EGR-11",
    "modulo": 2,
    "variable": "PAC_FECHANAC",
+   "variable_etiqueta": "Fecha de nacimiento del paciente",
    "descripcion": "Debe coincidir con YYMMDD de PAC_CURP",
    "tipo": "birth_curp",
    "dimension": "consistency",
@@ -2612,6 +2245,7 @@
    "id": "EGR-12",
    "modulo": 2,
    "variable": "PAC_SEXO",
+   "variable_etiqueta": "Sexo del paciente",
    "descripcion": "No nulo y debe coincidir con sexo de PAC_CURP",
    "tipo": "sex_curp",
    "dimension": "consistency",
@@ -2624,6 +2258,7 @@
    "id": "EGR-13",
    "modulo": 2,
    "variable": "PAC_EDAD_ANO",
+   "variable_etiqueta": "Edad en años del paciente",
    "descripcion": "No puede ser nulo y debe ser numérico",
    "tipo": "required_number",
    "dimension": "validity",
@@ -2636,6 +2271,7 @@
    "id": "EGR-14",
    "modulo": 2,
    "variable": "PAC_EDAD_ANO",
+   "variable_etiqueta": "Edad en años del paciente",
    "descripcion": "Debe coincidir con edad derivada de PAC_CURP al ingreso",
    "tipo": "age_curp",
    "dimension": "consistency",
@@ -2648,6 +2284,7 @@
    "id": "EGR-15",
    "modulo": 2,
    "variable": "PAC_EDAD_SEMANA",
+   "variable_etiqueta": "Edad en semanas del paciente",
    "descripcion": "No puede ser nulo y debe ser numérico",
    "tipo": "required_number",
    "dimension": "validity",
@@ -2660,6 +2297,7 @@
    "id": "EGR-16",
    "modulo": 2,
    "variable": "PAC_EDAD_SEMANA",
+   "variable_etiqueta": "Edad en semanas del paciente",
    "descripcion": "Debe ser consistente con PAC_EDAD_ANO",
    "tipo": "weeks_age",
    "dimension": "consistency",
@@ -2672,6 +2310,7 @@
    "id": "EGR-17",
    "modulo": 2,
    "variable": "PAC_CURP",
+   "variable_etiqueta": "CURP del paciente",
    "descripcion": "No nula y estructura básica de CURP válida",
    "tipo": "curp",
    "dimension": "validity",
@@ -2684,42 +2323,46 @@
    "id": "EGR-INT-01",
    "modulo": 2,
    "variable": "CLUES",
+   "variable_etiqueta": "CLUES",
    "descripcion": "La CLUES debe existir en el catálogo oficial de unidades",
    "tipo": "clues_catalogo",
    "dimension": "integrity",
    "informativa": false,
    "origen": "v9.0",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
   },
   {
    "id": "EGR-UNQ-01",
    "modulo": 2,
    "variable": "CLAVE_REGISTRO",
+   "variable_etiqueta": "Clave del registro",
    "descripcion": "La clave del registro no debe repetirse dentro del módulo",
    "tipo": "clave_unica",
    "dimension": "uniqueness",
    "informativa": false,
    "origen": "v9.0",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
   },
   {
    "id": "EGR-TMP-01",
    "modulo": 2,
    "variable": "FECHA_HORA_EGRESO",
+   "variable_etiqueta": "Fecha y hora de egreso",
    "descripcion": "La fecha del evento debe ser plausible y no posterior al corte",
    "tipo": "fecha_en_ventana",
    "dimension": "timeliness",
    "informativa": false,
    "origen": "v9.0",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
   },
   {
    "id": "CIR-01",
    "modulo": 3,
    "variable": "CVE_REGISTRO_CIR",
+   "variable_etiqueta": "Clave de registro de cirugía",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2732,6 +2375,7 @@
    "id": "CIR-02",
    "modulo": 3,
    "variable": "CVE_REGISTRO_URG",
+   "variable_etiqueta": "Clave de registro de urgencias",
    "descripcion": "Nulo permitido; si existe se acepta como identificador",
    "tipo": "optional",
    "dimension": "validity",
@@ -2744,6 +2388,7 @@
    "id": "CIR-03",
    "modulo": 3,
    "variable": "CVE_REGISTRO_HOS",
+   "variable_etiqueta": "Clave de registro de hospital",
    "descripcion": "Nulo permitido; si existe se acepta como identificador",
    "tipo": "optional",
    "dimension": "validity",
@@ -2756,6 +2401,7 @@
    "id": "CIR-04",
    "modulo": 3,
    "variable": "CLUES",
+   "variable_etiqueta": "CLUES",
    "descripcion": "No nula, 11 caracteres e IMB en posiciones 3-5",
    "tipo": "clues",
    "dimension": "validity",
@@ -2768,6 +2414,7 @@
    "id": "CIR-05",
    "modulo": 3,
    "variable": "Fecha de nacimiento",
+   "variable_etiqueta": "Fecha de nacimiento",
    "descripcion": "No nula y fecha válida",
    "tipo": "required_date",
    "dimension": "validity",
@@ -2780,6 +2427,7 @@
    "id": "CIR-06",
    "modulo": 3,
    "variable": "Fecha de nacimiento",
+   "variable_etiqueta": "Fecha de nacimiento",
    "descripcion": "Debe coincidir con YYMMDD de CURP",
    "tipo": "birth_curp",
    "dimension": "consistency",
@@ -2792,6 +2440,7 @@
    "id": "CIR-07",
    "modulo": 3,
    "variable": "PAC_EDAD_ANO",
+   "variable_etiqueta": "Edad del paciente en años",
    "descripcion": "No puede ser nulo y debe ser numérico",
    "tipo": "required_number",
    "dimension": "validity",
@@ -2804,6 +2453,7 @@
    "id": "CIR-08",
    "modulo": 3,
    "variable": "PAC_EDAD_SEMANA",
+   "variable_etiqueta": "Edad del paciente en semanas",
    "descripcion": "No puede ser nulo y debe ser numérico",
    "tipo": "required_number",
    "dimension": "validity",
@@ -2816,6 +2466,7 @@
    "id": "CIR-09",
    "modulo": 3,
    "variable": "PAC_EDAD_ANO",
+   "variable_etiqueta": "Edad del paciente en años",
    "descripcion": "Debe ser consistente con PAC_EDAD_SEMANA",
    "tipo": "age_weeks",
    "dimension": "consistency",
@@ -2828,6 +2479,7 @@
    "id": "CIR-10",
    "modulo": 3,
    "variable": "CURP",
+   "variable_etiqueta": "CURP",
    "descripcion": "No nula y estructura básica de CURP válida",
    "tipo": "curp",
    "dimension": "validity",
@@ -2840,6 +2492,7 @@
    "id": "CIR-11",
    "modulo": 3,
    "variable": "Sexo",
+   "variable_etiqueta": "Sexo",
    "descripcion": "No nulo y debe coincidir con sexo de CURP",
    "tipo": "sex_curp",
    "dimension": "consistency",
@@ -2852,6 +2505,7 @@
    "id": "CIR-12",
    "modulo": 3,
    "variable": "Fecha solicitud",
+   "variable_etiqueta": "Fecha solicitud",
    "descripcion": "No nula y fecha válida",
    "tipo": "required_date",
    "dimension": "validity",
@@ -2864,6 +2518,7 @@
    "id": "CIR-13",
    "modulo": 3,
    "variable": "CIE10 - Diagnóstico principal de la solicitud",
+   "variable_etiqueta": "CIE10 - Diagnóstico principal de la solicitud",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2876,6 +2531,7 @@
    "id": "CIR-14",
    "modulo": 3,
    "variable": "Procedimiento principal de la solicitud",
+   "variable_etiqueta": "Procedimiento principal de la solicitud",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2888,6 +2544,7 @@
    "id": "CIR-15",
    "modulo": 3,
    "variable": "Fecha de programación",
+   "variable_etiqueta": "Fecha de programación",
    "descripcion": "Nulo permitido; si existe debe ser fecha válida",
    "tipo": "optional_date",
    "dimension": "validity",
@@ -2900,6 +2557,7 @@
    "id": "CIR-16",
    "modulo": 3,
    "variable": "Fecha de programación",
+   "variable_etiqueta": "Fecha de programación",
    "descripcion": "Si existe no puede ser anterior a Fecha solicitud",
    "tipo": "date_gte",
    "dimension": "consistency",
@@ -2912,6 +2570,7 @@
    "id": "CIR-17",
    "modulo": 3,
    "variable": "Estatus de la solicitud",
+   "variable_etiqueta": "Estatus de la solicitud",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -2924,6 +2583,7 @@
    "id": "CIR-18",
    "modulo": 3,
    "variable": "Hora de entrada a sala",
+   "variable_etiqueta": "Hora de entrada a sala",
    "descripcion": "Obligatoria y válida cuando Estatus=Realizada",
    "tipo": "required_if_realizada",
    "dimension": "completeness",
@@ -2936,6 +2596,7 @@
    "id": "CIR-19",
    "modulo": 3,
    "variable": "Hora de inicio de cirugía",
+   "variable_etiqueta": "Hora de inicio de cirugía",
    "descripcion": "Obligatoria y válida cuando Estatus=Realizada",
    "tipo": "required_if_realizada",
    "dimension": "completeness",
@@ -2948,6 +2609,7 @@
    "id": "CIR-20",
    "modulo": 3,
    "variable": "Hora de término de cirugía",
+   "variable_etiqueta": "Hora de término de cirugía",
    "descripcion": "Obligatoria y válida cuando Estatus=Realizada",
    "tipo": "required_if_realizada",
    "dimension": "completeness",
@@ -2960,6 +2622,7 @@
    "id": "CIR-21",
    "modulo": 3,
    "variable": "Hora de salida de sala",
+   "variable_etiqueta": "Hora de salida de sala",
    "descripcion": "Obligatoria y válida cuando Estatus=Realizada",
    "tipo": "required_if_realizada",
    "dimension": "completeness",
@@ -2972,6 +2635,7 @@
    "id": "CIR-22",
    "modulo": 3,
    "variable": "Fecha de realización",
+   "variable_etiqueta": "Fecha de Realización",
    "descripcion": "Obligatoria y válida cuando Estatus=Realizada",
    "tipo": "required_if_realizada",
    "dimension": "completeness",
@@ -2984,54 +2648,59 @@
    "id": "CIR-23",
    "modulo": 3,
    "variable": "Horas de sala",
+   "variable_etiqueta": "Horas de sala",
    "descripcion": "Entrada <= Inicio <= Término <= Salida",
    "tipo": "sequence",
    "dimension": "consistency",
    "informativa": false,
    "origen": "v8.4",
    "salud": "sospechosa",
-   "salud_motivo": "Reprueba el 100% de 48,782 evaluaciones en 132 unidades. Un incumplimiento universal indica defecto de regla o de mapeo antes que un problema de captura. Se excluye del score hasta su validación."
+   "salud_motivo": "Reprueba el 100% de 41,866 evaluaciones en 108 unidades. Un incumplimiento universal indica defecto de regla o de mapeo antes que un problema de captura. Se excluye del score hasta su validación."
   },
   {
    "id": "CIR-INT-01",
    "modulo": 3,
    "variable": "CLUES",
+   "variable_etiqueta": "CLUES",
    "descripcion": "La CLUES debe existir en el catálogo oficial de unidades",
    "tipo": "clues_catalogo",
    "dimension": "integrity",
    "informativa": false,
    "origen": "v9.0",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
   },
   {
    "id": "CIR-UNQ-01",
    "modulo": 3,
    "variable": "CLAVE_REGISTRO",
+   "variable_etiqueta": "Clave del registro",
    "descripcion": "La clave del registro no debe repetirse dentro del módulo",
    "tipo": "clave_unica",
    "dimension": "uniqueness",
    "informativa": false,
    "origen": "v9.0",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
   },
   {
    "id": "CIR-TMP-01",
    "modulo": 3,
    "variable": "Fecha de realización",
+   "variable_etiqueta": "Fecha de Realización",
    "descripcion": "La fecha del evento debe ser plausible y no posterior al corte",
    "tipo": "fecha_en_ventana",
    "dimension": "timeliness",
    "informativa": false,
    "origen": "v9.0",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
   },
   {
    "id": "UCI-01",
    "modulo": 4,
    "variable": "CVE_REGISTRO_UCI",
+   "variable_etiqueta": "Clave de registro en UCI",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -3044,6 +2713,7 @@
    "id": "UCI-02",
    "modulo": 4,
    "variable": "CVE_REGISTRO_HOS",
+   "variable_etiqueta": "Clave de registro de hospital",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -3056,6 +2726,7 @@
    "id": "UCI-03",
    "modulo": 4,
    "variable": "CLUES",
+   "variable_etiqueta": "CLUES",
    "descripcion": "No nula, 11 caracteres e IMB en posiciones 3-5",
    "tipo": "clues",
    "dimension": "validity",
@@ -3068,6 +2739,7 @@
    "id": "UCI-04",
    "modulo": 4,
    "variable": "FECHA_HORA_INGRESO",
+   "variable_etiqueta": "Fecha y hora de ingreso",
    "descripcion": "No puede ser nula y debe ser fecha/hora válida",
    "tipo": "required_date",
    "dimension": "validity",
@@ -3080,6 +2752,7 @@
    "id": "UCI-05",
    "modulo": 4,
    "variable": "FECHA_HORA_INGRESO_UCI",
+   "variable_etiqueta": "Fecha y hora de ingreso a UCI",
    "descripcion": "No puede ser nula y debe ser fecha/hora válida",
    "tipo": "required_date",
    "dimension": "validity",
@@ -3092,6 +2765,7 @@
    "id": "UCI-06",
    "modulo": 4,
    "variable": "CVE_ESP_INGRESO",
+   "variable_etiqueta": "Clave especialidad de ingreso",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -3104,6 +2778,7 @@
    "id": "UCI-07",
    "modulo": 4,
    "variable": "DESC_ESP_INGRESO",
+   "variable_etiqueta": "Especialidad de ingreso",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -3116,6 +2791,7 @@
    "id": "UCI-08",
    "modulo": 4,
    "variable": "DX_INGRESO",
+   "variable_etiqueta": "Diagnóstico de ingreso",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -3128,6 +2804,7 @@
    "id": "UCI-09",
    "modulo": 4,
    "variable": "DX_PRIN_EGRESO",
+   "variable_etiqueta": "Diagnóstico principal de egreso",
    "descripcion": "No puede ser nulo",
    "tipo": "required",
    "dimension": "completeness",
@@ -3140,6 +2817,7 @@
    "id": "UCI-10",
    "modulo": 4,
    "variable": "FECHA_HORA_EGRESO",
+   "variable_etiqueta": "Fecha y hora de egreso",
    "descripcion": "No puede ser nula y debe ser fecha/hora válida",
    "tipo": "required_date",
    "dimension": "validity",
@@ -3152,6 +2830,7 @@
    "id": "UCI-11",
    "modulo": 4,
    "variable": "PAC_SEXO",
+   "variable_etiqueta": "Sexo del paciente",
    "descripcion": "No nulo y debe coincidir con sexo de PAC_CURP",
    "tipo": "sex_curp",
    "dimension": "consistency",
@@ -3164,6 +2843,7 @@
    "id": "UCI-12",
    "modulo": 4,
    "variable": "PAC_EDAD_ANO",
+   "variable_etiqueta": "Edad en años del paciente",
    "descripcion": "No puede ser nulo y debe ser numérico",
    "tipo": "required_number",
    "dimension": "validity",
@@ -3176,6 +2856,7 @@
    "id": "UCI-13",
    "modulo": 4,
    "variable": "PAC_EDAD_ANO",
+   "variable_etiqueta": "Edad en años del paciente",
    "descripcion": "Debe coincidir con edad derivada de PAC_CURP al ingreso",
    "tipo": "age_curp",
    "dimension": "consistency",
@@ -3188,6 +2869,7 @@
    "id": "UCI-14",
    "modulo": 4,
    "variable": "PAC_CURP",
+   "variable_etiqueta": "CURP del paciente",
    "descripcion": "No nula y estructura básica de CURP válida",
    "tipo": "curp",
    "dimension": "validity",
@@ -3200,41 +2882,54 @@
    "id": "UCI-INT-01",
    "modulo": 4,
    "variable": "CLUES",
+   "variable_etiqueta": "CLUES",
    "descripcion": "La CLUES debe existir en el catálogo oficial de unidades",
    "tipo": "clues_catalogo",
    "dimension": "integrity",
    "informativa": false,
    "origen": "v9.0",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
   },
   {
    "id": "UCI-UNQ-01",
    "modulo": 4,
    "variable": "CLAVE_REGISTRO",
+   "variable_etiqueta": "Clave del registro",
    "descripcion": "La clave del registro no debe repetirse dentro del módulo",
    "tipo": "clave_unica",
    "dimension": "uniqueness",
    "informativa": false,
    "origen": "v9.0",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
   },
   {
    "id": "UCI-TMP-01",
    "modulo": 4,
    "variable": "FECHA_HORA_INGRESO",
+   "variable_etiqueta": "Fecha y hora de ingreso",
    "descripcion": "La fecha del evento debe ser plausible y no posterior al corte",
    "tipo": "fecha_en_ventana",
    "dimension": "timeliness",
    "informativa": false,
    "origen": "v9.0",
-   "salud": "ok",
-   "salud_motivo": ""
+   "salud": "sin_datos",
+   "salud_motivo": "Regla incorporada en v9. Los datos migrados provienen de v8.4 y no la contienen: reprocese las cinco fuentes para obtenerla."
   }
  ],
  "periodos": {
   "semanal": [
+   "2025-S02",
+   "2025-S07",
+   "2025-S11",
+   "2025-S15",
+   "2025-S20",
+   "2025-S24",
+   "2025-S28",
+   "2025-S33",
+   "2025-S37",
+   "2025-S41",
    "2025-S46",
    "2025-S47",
    "2025-S48",
@@ -3288,11 +2983,20 @@
    "2026-S44",
    "2026-S45",
    "2026-S46",
-   "2026-S47",
-   "2026-S48",
-   "2026-S49"
+   "2026-S49",
+   "2026-S50"
   ],
   "mensual": [
+   "2025-01",
+   "2025-02",
+   "2025-03",
+   "2025-04",
+   "2025-05",
+   "2025-06",
+   "2025-07",
+   "2025-08",
+   "2025-09",
+   "2025-10",
    "2025-11",
    "2025-12",
    "2026-01",
@@ -3308,48 +3012,56 @@
    "2026-11",
    "2026-12"
   ],
-  "corte": "2026-12-08",
-  "semana_corte": "2026-S50",
-  "mes_corte": "2026-12",
+  "corte": "2026-11-18",
+  "semana_corte": "2026-S47",
+  "mes_corte": "2026-11",
   "posteriores_al_corte": {
-   "semanal": [],
-   "mensual": []
+   "semanal": [
+    "2026-S49",
+    "2026-S50"
+   ],
+   "mensual": [
+    "2026-12"
+   ]
   }
  },
  "cobertura": {
   "registros_totales": {
-   "MOCE": 684117,
-   "Urgencias": 664175,
-   "Egresos": 140072,
-   "Cirugías": 71381,
-   "Egresos UCI": 5690
+   "Cirugías": 63715,
+   "MOCE": 583584,
+   "Urgencias": 578108,
+   "Egresos UCI": 5063,
+   "Egresos": 123643
   },
   "registros_sin_fecha": {
-   "MOCE": 0,
+   "Cirugías": 21849,
+   "MOCE": 1,
    "Urgencias": 0,
-   "Egresos": 8784,
-   "Cirugías": 24296,
-   "Egresos UCI": 0
+   "Egresos UCI": 0,
+   "Egresos": 7750
   },
   "campo_fecha": {
    "MOCE": "FECHA_ATENCION",
-   "Urgencias": "FECHA_HORA_INGRESO",
-   "Egresos": "FECHA_HORA_EGRESO",
    "Cirugías": "Fecha de realización",
-   "Egresos UCI": "FECHA_HORA_INGRESO"
+   "Urgencias": "FECHA_HORA_INGRESO",
+   "Egresos UCI": "FECHA_HORA_INGRESO",
+   "Egresos": "FECHA_HORA_EGRESO"
   },
-  "nota": "Los registros sin fecha clínica válida no forman parte de ninguna serie temporal, pero sí del universo evaluado."
+  "nota": "Los registros sin fecha clínica válida no forman parte de ninguna serie temporal. En Cirugías son 21,849 de 63,715 (34.3%), porque la fecha de agrupación es la de realización y las solicitudes no realizadas no la tienen."
  },
  "salud_resumen": {
-  "ok": 92,
+  "ok": 72,
   "informativa": 2,
-  "sospechosa": 1,
-  "sin_datos": 2
+  "sospechosa": 6,
+  "sin_datos": 15,
+  "sin_evaluar": 2
  },
  "advertencias": [
-  "MOCE: el archivo no trae DES_SERVICIO, DES_OCASION_SERVICIO_DIAG_PRINCIPAL.",
-  "MOCE/MOC-81: no evaluable, faltan DES_SERVICIO.",
-  "MOCE/MOC-82: no evaluable, faltan DES_OCASION_SERVICIO_DIAG_PRINCIPAL.",
-  "Cirugías/CIR-23 quedó fuera del score: Reprueba el 100% de 48,782 evaluaciones en 132 unidades. Un incumplimiento universal indica defecto de regla o de mapeo antes que un problema de captura. Se excluye del score hasta su validación."
+  "Se corrigió el doble conteo heredado de los identificadores de regla repetidos en v8.4: MOC-82 (2,619 filas), MOC-86 (2,619 filas). Los conteos se dividieron entre dos.",
+  "Se corrigió el doble conteo heredado de los identificadores de regla repetidos en v8.4: MOC-82 (814 filas), MOC-86 (814 filas). Los conteos se dividieron entre dos.",
+  "15 reglas nuevas de integridad, unicidad y oportunidad están declaradas pero sin datos: requieren reprocesar las fuentes.",
+  "Reglas excluidas del score por incumplimiento universal, señal de defecto de regla o de mapeo: Cirugías/CIR-23, MOCE/MOC-80, MOCE/MOC-81, MOCE/MOC-83, MOCE/MOC-84, MOCE/MOC-85.",
+  "Reglas sin una sola evaluación (todo NO APLICA): MOCE/MOC-82, MOCE/MOC-86.",
+  "Hay periodos posteriores a la fecha de corte 2026-11-18: 2026-S49, 2026-S50, 2026-12. Provienen de fechas clínicas en el futuro y quedan fuera del rango inicial del tablero."
  ]
 }

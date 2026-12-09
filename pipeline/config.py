@@ -136,23 +136,29 @@ MODULOS = {
         "fecha_evento": "FECHA_ATENCION",
         "variables": {
             "CLUES": ["CLUES"],
-            "FECHA_ATENCION": ["FECHA_ATENCION", "FECHA ATENCION", "FECHA_ATENCIÓN"],
+            "FECHA_ATENCION": ["FECHA_ATENCION", "FEC_ATENCION", "FECHA ATENCION", "FECHA_ATENCIÓN"],
             "FEC_NACIMIENTO": ["FEC_NACIMIENTO", "FECHA_NACIMIENTO"],
             "CVE_CURP": ["CVE_CURP", "CURP", "curp"],
-            "PACIENTE_SEXO": ["PACIENTE_SEXO", "SEXO"],
-            "PESO": ["PESO"],
-            "TALLA": ["TALLA"],
-            "PRESION_SISTOLICA": ["PRESION_SISTOLICA", "PRESIÓN_SISTÓLICA"],
+            "PACIENTE_SEXO": ["PACIENTE_SEXO", "DES_PACIENTE_SEXO", "SEXO"],
+            "PESO": ["PESO", "NUM_PESO"],
+            "TALLA": ["TALLA", "NUM_TALLA"],
+            "PRESION_SISTOLICA": ["PRESION_SISTOLICA", "NUM_PRESION_SISTOLICA", "PRESIÓN_SISTÓLICA"],
+            # El layout v3 escribe DIASTOLICA; el nombre canónico heredado
+            # dice DIASISTOLICA, que es una errata del layout anterior.
             "PRESION_DIASISTOLICA": [
                 "PRESION_DIASISTOLICA",
+                "NUM_PRESION_DIASTOLICA",
                 "PRESIÓN_DIASTÓLICA",
                 "PRESION_DIASTOLICA",
             ],
-            "FRECUENCIA_CARDIACA": ["FRECUENCIA_CARDIACA"],
-            "FRECUENCIA_RESPIRATORIA": ["FRECUENCIA_RESPIRATORIA"],
-            "TEMPERATURA": ["TEMPERATURA"],
-            "10_PRINCIPAL": ["10_PRINCIPAL", "CIE10_PRINCIPAL"],
+            "FRECUENCIA_CARDIACA": ["FRECUENCIA_CARDIACA", "NUM_FREC_CARDIACA"],
+            "FRECUENCIA_RESPIRATORIA": ["FRECUENCIA_RESPIRATORIA", "NUM_FREC_RESPIRATORIA"],
+            "TEMPERATURA": ["TEMPERATURA", "NUM_TEMPERATURA"],
+            "10_PRINCIPAL": ["10_PRINCIPAL", "CVE_CIE_10_PRINCIPAL", "CIE10_PRINCIPAL"],
             # Variables que v8.4 evaluaba sin declararlas (defecto corregido).
+            # Los nombres con prefijo IND_ y NUM_ son los del layout v3
+            # (mc_productividad_consultas_v3), confirmados contra el
+            # diccionario de variables institucional.
             "CVE_MATRICULA": ["CVE_MATRICULA", "IND_CVE_MATRICULA", "MATRICULA"],
             "DES_SERVICIO": ["DES_SERVICIO", "IND_DES_SERVICIO", "SERVICIO"],
             "DES_OCASION_SERVICIO_DIAG_PRINCIPAL": [

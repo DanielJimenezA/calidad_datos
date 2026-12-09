@@ -16,6 +16,7 @@ from pathlib import Path
 import pandas as pd
 
 from .analizador import CAMPOS_DETALLE
+from .etiquetas_variables import etiqueta_de
 
 LIMITE_MUESTRA_EXCEL = 10_000
 
@@ -95,6 +96,7 @@ def exportar_excel(ruta_salida, resultados, catalogo, salud, muestras):
                     "MODULO": modulo,
                     "REGLA_ID": regla_id,
                     "VARIABLE": regla["variable"],
+                    "VARIABLE_APLICATIVO": etiqueta_de(modulo, regla["variable"]),
                     "DIMENSION": regla["dimension"],
                     "REGLA": regla["regla"],
                     "SALUD": estado.get("estado", ""),

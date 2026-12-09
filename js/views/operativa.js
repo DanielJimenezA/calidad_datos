@@ -41,7 +41,8 @@ export function render(contenedor, datos) {
   const filas = consulta
     ? todas.filter((fila) =>
         norm(
-          `${fila.clues} ${fila.unidad} ${fila.reglaId} ${fila.variable} ${fila.entidad} ${fila.modulo}`
+          `${fila.clues} ${fila.unidad} ${fila.reglaId} ${fila.variable} ` +
+            `${fila.variableTecnica} ${fila.entidad} ${fila.modulo}`
         ).includes(consulta)
       )
     : todas;
